@@ -3,95 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мебель на заказ — Бишкек</title>
-<meta name="description" content="Кухни, спальни, шкафы и гостиные на заказ в Бишкеке. Каталог с ценами, изготовление по размерам.">
+<title>Альянс Мебель — премиальная мебель со вкусом | Бишкек</title>
+<meta name="description" content="Альянс Мебель — премиальная мебель на заказ: гостиные, столовые, спальни, кухни, кабинеты. Собственное производство, салон в Бишкеке, гарантия 5 лет.">
 <link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/logo-mark.png">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top__in">
-    <a href="index.html" class="logo">Мебель</a>
-    <nav class="top__nav">
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span>Салон-шоурум в Бишкеке · доставка по Кыргызстану</span>
+    <div class="topbar__right">
+      <span>Пн–Сб · 10:00–20:00</span>
+      <a data-tel data-c="phoneDisplay"></a>
+      <a data-wa="Здравствуйте! Пишу с сайта">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="index.html" class="logo">
+      <img src="img/logo-mark.png" alt="Альянс Мебель">
+      <span class="logo__txt">
+        <span class="logo__name">Альянс</span>
+        <span class="logo__sub">Мебель со вкусом</span>
+      </span>
+    </a>
+
+    <nav class="nav">
+      <a href="catalog.html">Коллекции</a>
       <a href="catalog.html">Каталог</a>
-      <a href="#cats">Категории</a>
+      <a href="#projects">Проекты</a>
+      <a href="#about">О бренде</a>
+      <a href="#process">Как мы работаем</a>
       <a href="#contacts">Контакты</a>
     </nav>
+
+    <div class="header__acts">
+      <a class="header__phone" data-tel data-c="phoneDisplay"></a>
+      <a class="btn btn--gold btn--sm" data-wa="Здравствуйте! Хочу обсудить проект мебели">Обсудить проект</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+    </div>
   </div>
 </header>
 
+<div class="mnav" id="mnav">
+  <div class="mnav__top">
+    <span class="logo__name" style="color:#fff">Альянс</span>
+    <button class="mnav__close" id="mnavClose" aria-label="Закрыть">×</button>
+  </div>
+  <a href="catalog.html">Коллекции</a>
+  <a href="catalog.html">Каталог</a>
+  <a href="#projects">Проекты</a>
+  <a href="#about">О бренде</a>
+  <a href="#process">Как мы работаем</a>
+  <a href="#contacts">Контакты</a>
+  <div class="mnav__foot">
+    <div><a data-tel data-c="phoneDisplay"></a></div>
+    <div data-c="address"></div>
+    <div data-c="hours"></div>
+  </div>
+</div>
+
 <section class="hero">
-  <div class="wrap">
-    <h1>Мебель на заказ в Бишкеке</h1>
-    <p>Кухни, спальни, шкафы и гостиные. Изготавливаем по вашим размерам, показываем реальные цены и сроки.</p>
+  <div class="hero__bg">
+    <img src="img/sofa-toscana.jpg" alt="Гостиная в классическом стиле">
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__eyebrow">Alliance · since <span data-founded></span></div>
+    <h1>Мебель<br>со <em>вкусом</em></h1>
+    <p class="hero__desc">Классическая элегантность и современная сдержанность в исполнении мастеров. Создаём интерьеры, в которых каждая деталь говорит о вас — от первого эскиза до финального монтажа.</p>
     <div class="hero__cta">
-      <a href="catalog.html" class="btn">Смотреть каталог</a>
-      <a class="btn btn--wa" data-wa="Здравствуйте! Пишу с сайта, хочу узнать по мебели">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.5.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-        Написать в WhatsApp
-      </a>
+      <a href="catalog.html" class="btn btn--gold">Смотреть каталог</a>
+      <a class="btn btn--light" data-wa="Здравствуйте! Хочу обсудить проект мебели">Обсудить проект</a>
+    </div>
+    <div class="hero__bottom">
+      <span>Коллекция 2026 · «Milano» · гостиная</span>
+      <a href="#about" class="hero__scroll"><i></i> Листайте</a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="cats">
+<section class="section--dark">
   <div class="wrap">
-    <div class="sec__head">
-      <h2>Категории</h2>
-      <a href="catalog.html" class="btn btn--ghost btn--sm">Весь каталог</a>
+    <div class="counters" id="counters"></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__pic reveal">
+      <img src="img/bedroom-royal.jpg" alt="Производство мебели Альянс">
+      <div class="about__sign">
+        <b>Талантбек Акышович</b>
+        <span>основатель и главный дизайнер</span>
+      </div>
     </div>
-    <div class="cats" id="catList">
-      <div class="spinner">Загрузка…</div>
+
+    <div class="reveal">
+      <div class="eyebrow">О бренде</div>
+      <h2>Мебель, которая<br>становится <em>наследием</em></h2>
+      <p>Альянс Мебель — это собственное производство, салон в центре Бишкека и команда мастеров, для которых мебель не товар, а ремесло.</p>
+      <p>Мы работаем с натуральным шпоном, массивом, мрамором, латунью и бархатом, сохраняя традиции классической школы и переосмысляя их в современном ключе.</p>
+      <ul class="about__list">
+        <li><span>01</span><p>Собственная фабрика полного цикла: от сушки дерева до финишной полировки</p></li>
+        <li><span>02</span><p>Индивидуальные размеры, материалы и отделка под ваш интерьер</p></li>
+        <li><span>03</span><p>Дизайнер и 3D-визуализация на каждом проекте — бесплатно</p></li>
+        <li><span>04</span><p>Доставка, сборка и гарантийное обслуживание «под ключ»</p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section class="section section--cream" id="collections">
   <div class="wrap">
-    <div class="sec__head"><h2>Почему мы</h2></div>
-    <div class="cats">
-      <div class="cat"><strong>Свои размеры</strong><span>Подгоняем под вашу нишу и планировку</span></div>
-      <div class="cat"><strong>Срок 14–25 дней</strong><span>Точный срок называем при заказе</span></div>
-      <div class="cat"><strong>Замер бесплатно</strong><span>Выезжаем по Бишкеку</span></div>
-      <div class="cat"><strong>Гарантия</strong><span>На фурнитуру и корпус</span></div>
+    <div class="head">
+      <div>
+        <div class="eyebrow">Коллекции</div>
+        <h2>Пространства,<br>в которых хочется жить</h2>
+      </div>
+      <p>Шесть направлений — от гостиных в духе итальянской классики до минималистичных кухонь. Каждая коллекция собирается под конкретный дом и конкретную семью.</p>
+    </div>
+    <div class="cols" id="collections__grid"></div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Каталог</div>
+        <h2>Избранные модели</h2>
+      </div>
+      <a href="catalog.html" class="link-arrow">Весь каталог →</a>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="models" id="featured"></div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Проекты</div>
+        <h2>Интерьеры, которые мы создали</h2>
+      </div>
+      <p>Частные виллы, пентхаусы, резиденции и отели. Нажмите на фотографию, чтобы рассмотреть детали.</p>
+    </div>
+    <div class="projects" id="projects__grid"></div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="quote">
+      <blockquote>«Мебель со вкусом — это когда вещь переживает моду,<br><em>а не наоборот</em>»</blockquote>
+      <div class="quote__by">Философия Альянс Мебель</div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="contacts">
+<section class="section" id="process">
   <div class="wrap">
-    <div class="sec__head"><h2>Контакты</h2></div>
-    <div class="contacts">
-      <dl class="contact-list">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Процесс</div>
+        <h2>Четыре шага до вашего интерьера</h2>
+      </div>
+      <p>Прозрачный процесс без сюрпризов: вы видите эскиз, материалы, сроки и стоимость ещё до начала производства.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="section section--dark" id="contacts">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow eyebrow--light">Контакты</div>
+      <h2>Начнём<br>с <em>разговора</em></h2>
+      <p class="lead lead--light">Расскажите о пространстве — мы предложим решение, пришлём визуализацию и точный расчёт. Консультация дизайнера бесплатна.</p>
+
+      <dl class="contact__list">
+        <div>
+          <dt>Шоурум</dt>
+          <dd><a data-map data-c="address"></a></dd>
+        </div>
         <div>
           <dt>Телефон</dt>
           <dd><a data-tel data-c="phoneDisplay"></a></dd>
         </div>
         <div>
-          <dt>WhatsApp</dt>
-          <dd><a class="btn btn--wa btn--sm" data-wa="Здравствуйте! Пишу с сайта">Написать в WhatsApp</a></dd>
-        </div>
-        <div>
-          <dt>Адрес</dt>
-          <dd><a data-map data-c="address"></a></dd>
+          <dt>Почта</dt>
+          <dd><a data-mail data-c="email"></a></dd>
         </div>
         <div>
           <dt>Часы работы</dt>
-          <dd data-c="hours"></dd>
+          <dd data-c="hoursLong"></dd>
         </div>
       </dl>
-      <div class="note">
-        Приезжайте в шоурум — покажем образцы материалов и фурнитуры, посчитаем стоимость на месте.
-        По всем вопросам быстрее всего отвечаем в WhatsApp.
-      </div>
     </div>
+
+    <form class="form" id="leadForm">
+      <h3>Заявка на консультацию</h3>
+      <p class="form__note">Ответим в течение 15 минут в рабочее время.</p>
+
+      <div class="field">
+        <label for="fName">Имя</label>
+        <input id="fName" name="name" placeholder="Как к вам обращаться" required>
+      </div>
+      <div class="field">
+        <label for="fPhone">Телефон</label>
+        <input id="fPhone" name="phone" placeholder="+996 ___ ___ ___" required>
+      </div>
+      <div class="field">
+        <label for="fTopic">Что вас интересует</label>
+        <select id="fTopic" name="topic">
+          <option>Гостиная</option>
+          <option>Столовая</option>
+          <option>Спальня</option>
+          <option>Кухня</option>
+          <option>Кабинет</option>
+          <option>Гардеробная</option>
+          <option>Комплексный проект интерьера</option>
+        </select>
+      </div>
+      <label class="check">
+        <input type="checkbox" required checked>
+        <span>Согласен на обработку персональных данных и принимаю <a href="#">политику конфиденциальности</a></span>
+      </label>
+      <button class="btn btn--gold btn--full" type="submit">Отправить заявку</button>
+      <div class="form__ok" id="formOk">Спасибо! Открываем WhatsApp — отправьте сообщение, и мы ответим в течение 15 минут.</div>
+    </form>
   </div>
 </section>
 
 <footer class="foot">
-  <div class="wrap foot__in">
-    <span>© <span id="year"></span> Мебель на заказ, Бишкек</span>
-    <span><a data-tel data-c="phoneDisplay"></a></span>
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a href="index.html" class="logo">
+          <img src="img/logo-mark.png" alt="Альянс Мебель">
+          <span class="logo__txt">
+            <span class="logo__name">Альянс</span>
+            <span class="logo__sub">Мебель со вкусом</span>
+          </span>
+        </a>
+        <p>Премиальная мебель и индивидуальные интерьерные проекты. Собственное производство, салон в Бишкеке, доставка по Кыргызстану и СНГ.</p>
+      </div>
+
+      <div>
+        <h4>Каталог</h4>
+        <ul>
+          <li><a href="catalog.html?cat=gostinye">Гостиные</a></li>
+          <li><a href="catalog.html?cat=stolovye">Столовые</a></li>
+          <li><a href="catalog.html?cat=spalni">Спальни</a></li>
+          <li><a href="catalog.html?cat=kuhni">Кухни</a></li>
+          <li><a href="catalog.html?cat=kabinety">Кабинеты</a></li>
+          <li><a href="catalog.html?cat=svet">Свет и декор</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#about">О бренде</a></li>
+          <li><a href="#projects">Проекты</a></li>
+          <li><a href="#process">Как мы работаем</a></li>
+          <li><a href="#">Доставка и оплата</a></li>
+          <li><a href="#">Гарантия</a></li>
+          <li><a href="#">Партнёрам и дизайнерам</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a data-tel data-c="phoneDisplay"></a></li>
+          <li><a data-mail data-c="email"></a></li>
+          <li><span data-c="address"></span></li>
+          <li><span data-c="hours"></span></li>
+          <li><a data-wa="Здравствуйте! Пишу с сайта">Заказать звонок</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span>© <span id="year"></span> Альянс Мебель. Все права защищены.</span>
+      <span>Мебель со вкусом · Бишкек</span>
+    </div>
   </div>
 </footer>
 
@@ -99,37 +301,147 @@
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.5.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
 </a>
 
-<script type="module">
-import { applyContacts, configured, SUPABASE_URL, SUPABASE_ANON_KEY } from './js/config.js'
+<script src="js/data.js"></script>
+<script>
+(function () {
+  const D = window.ALIANS;
+  const { CONTACTS, waLink, mapLink, fmt, CATS, MODELS, PROJECTS, STATS, PROCESS } = D;
 
-applyContacts()
-document.getElementById('year').textContent = new Date().getFullYear()
+  /* ---------- контакты ---------- */
+  document.querySelectorAll('[data-c]').forEach(el => el.textContent = CONTACTS[el.dataset.c] ?? '');
+  document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + CONTACTS.phone);
+  document.querySelectorAll('[data-mail]').forEach(a => a.href = 'mailto:' + CONTACTS.email);
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa || ''); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-map]').forEach(a => { a.href = mapLink(); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-founded]').forEach(el => el.textContent = CONTACTS.founded);
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-if (configured()) {
-  try {
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
-    const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  /* ---------- шапка / меню ---------- */
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('is-scrolled', scrollY > 12), { passive: true });
 
-    const { data: cats } = await sb.from('categories').select('slug,title').order('sort_order')
+  const mnav = document.getElementById('mnav');
+  document.getElementById('burger').onclick = () => { mnav.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+  document.getElementById('mnavClose').onclick = () => { mnav.classList.remove('is-open'); document.body.style.overflow = ''; };
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mnav.classList.remove('is-open'); document.body.style.overflow = '';
+  }));
 
-    if (cats?.length) {
-      document.getElementById('catList').innerHTML = cats.map(c => `
-        <a class="cat" href="catalog.html?cat=${encodeURIComponent(c.slug)}">
-          <strong>${c.title}</strong>
-          <span>Смотреть позиции →</span>
-        </a>`).join('')
-    } else {
-      document.getElementById('catList').innerHTML =
-        '<div class="note">Категории пока не заполнены. Добавьте их в админке.</div>'
-    }
-  } catch (e) {
-    document.getElementById('catList').innerHTML =
-      '<div class="note">Каталог временно недоступен. Напишите нам в WhatsApp — подскажем наличие и цены.</div>'
+  /* ---------- цифры ---------- */
+  document.getElementById('counters').innerHTML = STATS.map(s => `
+    <div class="counter">
+      <b data-count="${s.value}" data-suffix="${s.suffix}">0</b>
+      <span>${s.label}</span>
+    </div>`).join('') + `
+    <div class="counter counter--year"><b>${CONTACTS.founded}</b><span>год основания мастерской</span></div>`;
+
+  const counters = document.getElementById('counters');
+  const nums = counters.querySelectorAll('[data-count]');
+  let counted = false;
+  function runCount() {
+    if (counted) return;
+    counted = true;
+    nums.forEach(el => {
+      const target = +el.dataset.count, suf = el.dataset.suffix || '';
+      const t0 = performance.now(), dur = 1400;
+      (function tick(t) {
+        const p = Math.min(1, (t - t0) / dur);
+        const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
   }
-} else {
-  document.getElementById('catList').innerHTML =
-    '<div class="note">Supabase ещё не подключён: заполните <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> в файле <b>js/config.js</b>.</div>'
-}
+  new IntersectionObserver((e, o) => {
+    if (e[0].isIntersecting) { runCount(); o.disconnect(); }
+  }, { threshold: .35 }).observe(counters);
+
+  /* ---------- коллекции ---------- */
+  document.getElementById('collections__grid').innerHTML = CATS.map((c, i) => `
+    <a class="col" href="catalog.html?cat=${c.slug}">
+      <img src="${c.img}" alt="${c.title}" loading="lazy">
+      <div class="col__body">
+        <div class="col__n">${String(i + 1).padStart(2, '0')} · коллекция</div>
+        <h3>${c.title}</h3>
+        <p>${c.note}</p>
+      </div>
+    </a>`).join('');
+
+  /* ---------- избранные модели ---------- */
+  const tabsEl = document.getElementById('tabs');
+  const featEl = document.getElementById('featured');
+  const featuredCats = ['all', 'gostinye', 'stolovye', 'spalni', 'kabinety', 'garderobnye', 'svet'];
+
+  tabsEl.innerHTML = featuredCats.map(slug => `
+    <button class="tab ${slug === 'all' ? 'is-active' : ''}" data-slug="${slug}">
+      ${slug === 'all' ? 'Все' : CATS.find(c => c.slug === slug)?.title ?? ''}
+    </button>`).join('');
+
+  const card = m => `
+    <article class="model" data-id="${m.id}">
+      <div class="model__pic">
+        ${m.tag === 'new' ? '<span class="model__tag model__tag--new">Новинка</span>'
+          : m.tag === 'hit' ? '<span class="model__tag">Хит</span>' : ''}
+        <img src="${m.img}" alt="${m.name}" loading="lazy">
+        <div class="model__hover">
+          <a href="catalog.html?id=${m.id}">Подробнее</a>
+          <a data-wa="Здравствуйте! Интересует ${m.name}">В шоурум</a>
+        </div>
+      </div>
+      <div class="model__cat">${CATS.find(c => c.slug === m.cat)?.title ?? ''}</div>
+      <h3 class="model__title">${m.name}</h3>
+      <div class="model__specs">${m.specs}</div>
+      <div class="model__price"><span>Цена</span><b>от ${fmt(m.price)}</b></div>
+    </article>`;
+
+  function renderFeatured(slug) {
+    const list = (slug === 'all' ? MODELS : MODELS.filter(m => m.cat === slug)).slice(0, 6);
+    featEl.innerHTML = list.map(card).join('');
+    featEl.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  renderFeatured('all');
+
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('.tab');
+    if (!b) return;
+    tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('is-active', t === b));
+    renderFeatured(b.dataset.slug);
+  });
+
+  /* ---------- проекты ---------- */
+  document.getElementById('projects__grid').innerHTML = PROJECTS.map(p => `
+    <a class="proj" href="${p.img}" target="_blank" rel="noopener">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="proj__cap"><span>${p.cap}</span><b>${p.name}</b></div>
+    </a>`).join('');
+
+  /* ---------- процесс ---------- */
+  document.getElementById('steps').innerHTML = PROCESS.map(s => `
+    <div class="step">
+      <div class="step__n">${s.n}</div>
+      <h3>${s.title}</h3>
+      <p>${s.text}</p>
+    </div>`).join('');
+
+  /* ---------- форма ---------- */
+  const form = document.getElementById('leadForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const topic = form.topic.value;
+    const text = `Заявка с сайта\nИмя: ${name}\nТелефон: ${phone}\nИнтересует: ${topic}`;
+    document.getElementById('formOk').classList.add('is-on');
+    window.open(waLink(text), '_blank');
+    form.reset();
+  });
+
+  /* ---------- появление блоков ---------- */
+  const io = new IntersectionObserver((es) => {
+    es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>

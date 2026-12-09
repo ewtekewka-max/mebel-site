@@ -3,38 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Каталог — Мебель на заказ, Бишкек</title>
-<meta name="description" content="Каталог мебели на заказ: кухни, спальни, шкафы, гостиные. Цены, размеры, материалы.">
+<title>Каталог мебели — Альянс Мебель | Гостиные, столовые, спальни, кухни</title>
+<meta name="description" content="Каталог Альянс Мебель: 17 моделей для гостиных, столовых, спален, кухонь, кабинетов и гардеробных. Цены, материалы, индивидуальные размеры.">
 <link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/logo-mark.png">
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top__in">
-    <a href="index.html" class="logo">Мебель</a>
-    <nav class="top__nav">
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span>Салон-шоурум в Бишкеке · доставка по Кыргызстану</span>
+    <div class="topbar__right">
+      <span>Пн–Сб · 10:00–20:00</span>
+      <a data-tel data-c="phoneDisplay"></a>
+      <a data-wa="Здравствуйте! Пишу с сайта">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="index.html" class="logo">
+      <img src="img/logo-mark.png" alt="Альянс Мебель">
+      <span class="logo__txt">
+        <span class="logo__name">Альянс</span>
+        <span class="logo__sub">Мебель со вкусом</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="catalog.html">Коллекции</a>
       <a href="catalog.html">Каталог</a>
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">О бренде</a>
+      <a href="index.html#process">Как мы работаем</a>
       <a href="index.html#contacts">Контакты</a>
     </nav>
+    <div class="header__acts">
+      <a class="header__phone" data-tel data-c="phoneDisplay"></a>
+      <a class="btn btn--gold btn--sm" data-wa="Здравствуйте! Хочу обсудить проект мебели">Обсудить проект</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+    </div>
   </div>
 </header>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="sec__head">
-      <h2 id="pageTitle">Каталог</h2>
-      <span id="counter" style="color:var(--muted);font-size:14px"></span>
-    </div>
+<div class="mnav" id="mnav">
+  <div class="mnav__top">
+    <span class="logo__name" style="color:#fff">Альянс</span>
+    <button class="mnav__close" id="mnavClose" aria-label="Закрыть">×</button>
+  </div>
+  <a href="catalog.html">Коллекции</a>
+  <a href="catalog.html">Каталог</a>
+  <a href="index.html#projects">Проекты</a>
+  <a href="index.html#about">О бренде</a>
+  <a href="index.html#contacts">Контакты</a>
+  <div class="mnav__foot">
+    <div><a data-tel data-c="phoneDisplay"></a></div>
+    <div data-c="address"></div>
+  </div>
+</div>
 
-    <div class="filters" id="filters"></div>
-    <div id="grid"><div class="spinner">Загрузка…</div></div>
+<div class="wrap">
+  <nav class="crumbs"><a href="index.html">Главная</a><span>/</span> Каталог</nav>
+</div>
+
+<section class="cathead">
+  <div class="wrap">
+    <div class="eyebrow">Каталог коллекций</div>
+    <h1 id="catTitle">Каталог<br>коллекций</h1>
+    <p id="catDesc">17 моделей, каждая из которых может быть изменена под ваш интерьер: размеры, материал, оттенок и фурнитура. Фотографии — из нашей павильонной съёмки.</p>
+
+    <div class="mini-stats">
+      <div><b id="statTotal">17</b><span>моделей в каталоге</span></div>
+      <div><b>7</b><span>категорий</span></div>
+      <div><b>5</b><span>лет гарантии</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cat-layout">
+
+    <aside class="filters" id="filters">
+      <div class="filters__head">
+        <b>Фильтры</b>
+        <button class="filters__reset" id="reset">Сбросить</button>
+      </div>
+
+      <div class="fgroup">
+        <div class="fgroup__t">Категория</div>
+        <div id="fCat"></div>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup__t">Стиль</div>
+        <div id="fStyle"></div>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup__t">Материал</div>
+        <div id="fMat"></div>
+      </div>
+      <div class="fgroup">
+        <div class="fgroup__t">Цена</div>
+        <div id="fPrice"></div>
+      </div>
+
+      <div class="fpromo">
+        <b>Не нашли нужное?</b>
+        <p>Сделаем по вашим размерам и эскизу — от идеи до монтажа.</p>
+        <a data-tel data-c="phoneDisplay"></a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <div class="toolbar__count">Показано <b id="shown">9</b> из <b id="total">17</b> моделей</div>
+        <select id="sort">
+          <option value="pop">По популярности</option>
+          <option value="new">Сначала новинки</option>
+          <option value="asc">Цена: по возрастанию</option>
+          <option value="desc">Цена: по убыванию</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+
+      <div class="catgrid" id="grid"></div>
+
+      <div class="more" id="moreWrap">
+        <button class="btn btn--outline" id="more">Показать ещё</button>
+      </div>
+
+      <div style="margin-top:64px">
+        <div class="cta-band">
+          <div>
+            <h3>Не нашли подходящую модель?</h3>
+            <p>Изготовим мебель по вашим размерам: эскиз, 3D-визуализация и образцы материалов — до начала производства.</p>
+          </div>
+          <div class="cta-band__acts">
+            <a class="btn btn--gold" data-wa="Здравствуйте! Хочу обсудить индивидуальный проект мебели">Обсудить проект</a>
+            <a class="btn btn--outline" data-tel data-c="phoneDisplay"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section section--cream" style="margin-top:96px">
+  <div class="wrap textblock">
+    <div>
+      <div class="eyebrow">О каталоге</div>
+      <h2>Премиальная мебель<br>в Бишкеке</h2>
+    </div>
+    <div>
+      <p>В каталоге Альянс Мебель — <strong>17 моделей</strong> для гостиных, столовых, спален, кухонь, кабинетов и гардеробных. Каждая позиция доступна в нескольких исполнениях: мы меняем размеры, материал, оттенок обивки и фурнитуру, сохраняя пропорции и характер коллекции.</p>
+      <p>Работаем с массивом дуба, ореха и бука, натуральным шпоном, мрамором, латунью, бархатом и кожей. Производство собственное, поэтому сроки и качество контролируем на каждом этапе, а не перекладываем на подрядчика.</p>
+      <p>Если нужного предмета нет в каталоге — это нормально: <strong>большая часть проектов начинается с эскиза</strong>. Пришлите планировку или фотографию понравившегося интерьера, и мы предложим решение с расчётом.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cards3">
+      <div>
+        <span>Съёмка</span>
+        <b>3 кадра</b>
+        <p>минимум на каждую модель: интерьер, деталь, предмет</p>
+      </div>
+      <div>
+        <span>Формат</span>
+        <b>4:5 / 3:4</b>
+        <p>вертикальный формат для карточек, горизонталь — для баннеров</p>
+      </div>
+      <div>
+        <span>Срок</span>
+        <b>1 день</b>
+        <p>средний срок съёмки одной коллекции с ретушью</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:20px">Все фотографии в каталоге сделаны в нашем павильоне на реальных образцах — без рендеров и стоковых кадров.</p>
   </div>
 </section>
 
 <footer class="foot">
-  <div class="wrap foot__in">
-    <span>© <span id="year"></span> Мебель на заказ, Бишкек</span>
-    <span><a data-tel data-c="phoneDisplay"></a></span>
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a href="index.html" class="logo">
+          <img src="img/logo-mark.png" alt="Альянс Мебель">
+          <span class="logo__txt">
+            <span class="logo__name">Альянс</span>
+            <span class="logo__sub">Мебель со вкусом</span>
+          </span>
+        </a>
+        <p>Премиальная мебель и индивидуальные интерьерные проекты. Собственное производство, салон в Бишкеке, доставка по Кыргызстану и СНГ.</p>
+      </div>
+      <div>
+        <h4>Каталог</h4>
+        <ul id="footCats"></ul>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="index.html#about">О бренде</a></li>
+          <li><a href="index.html#projects">Проекты</a></li>
+          <li><a href="index.html#process">Как мы работаем</a></li>
+          <li><a href="#">Доставка и оплата</a></li>
+          <li><a href="#">Гарантия</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a data-tel data-c="phoneDisplay"></a></li>
+          <li><a data-mail data-c="email"></a></li>
+          <li><span data-c="address"></span></li>
+          <li><span data-c="hours"></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© <span id="year"></span> Альянс Мебель. Все права защищены.</span>
+      <span>Мебель со вкусом · Бишкек</span>
+    </div>
   </div>
 </footer>
 
@@ -45,177 +233,222 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal__box">
     <button class="modal__close" id="modalClose" aria-label="Закрыть">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <div class="modal__grid">
-      <div class="modal__photos">
-        <div class="modal__main"><img id="mImg" alt=""></div>
-        <div class="modal__thumbs" id="mThumbs"></div>
-      </div>
+      <div class="modal__photo"><img id="mImg" alt=""></div>
       <div class="modal__body">
-        <div class="card__cat" id="mCat"></div>
+        <div class="model__cat" id="mCat" style="margin-top:0"></div>
         <h3 id="mTitle"></h3>
-        <div class="price" id="mPrice"></div>
-        <div id="mSpecs"></div>
+        <div id="mPrice" style="font-family:var(--serif);font-size:22px;color:var(--gold)"></div>
         <p class="modal__desc" id="mDesc"></p>
-        <a class="btn btn--wa" id="mWa" target="_blank" rel="noopener">Уточнить в WhatsApp</a>
+        <div class="specs" id="mSpecs"></div>
+        <div class="modal__acts">
+          <a class="btn btn--gold" id="mWa" target="_blank" rel="noopener">Запросить расчёт</a>
+          <a class="btn btn--outline" data-tel data-c="phoneDisplay"></a>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<script type="module">
-import { applyContacts, configured, fmtPrice, SUPABASE_URL, SUPABASE_ANON_KEY, waLink } from './js/config.js'
+<script src="js/data.js"></script>
+<script>
+(function () {
+  const D = window.ALIANS;
+  const { CONTACTS, waLink, mapLink, fmt, CATS, STYLES, MATERIALS, PRICES, MODELS } = D;
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
-))
+  document.querySelectorAll('[data-c]').forEach(el => el.textContent = CONTACTS[el.dataset.c] ?? '');
+  document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + CONTACTS.phone);
+  document.querySelectorAll('[data-mail]').forEach(a => a.href = 'mailto:' + CONTACTS.email);
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa || ''); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-map]').forEach(a => { a.href = mapLink(); a.target = '_blank'; a.rel = 'noopener'; });
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-applyContacts()
-document.getElementById('year').textContent = new Date().getFullYear()
+  document.getElementById('footCats').innerHTML =
+    CATS.map(c => `<li><a href="?cat=${c.slug}">${c.title}</a></li>`).join('');
 
-const grid      = document.getElementById('grid')
-const filters   = document.getElementById('filters')
-const counter   = document.getElementById('counter')
-const pageTitle = document.getElementById('pageTitle')
+  /* ---------- меню ---------- */
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('is-scrolled', scrollY > 12), { passive: true });
+  const mnav = document.getElementById('mnav');
+  document.getElementById('burger').onclick = () => { mnav.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+  document.getElementById('mnavClose').onclick = () => { mnav.classList.remove('is-open'); document.body.style.overflow = ''; };
 
-const catSlug = new URLSearchParams(location.search).get('cat') || ''
-let allCats = []
+  /* ---------- состояние ---------- */
+  const params = new URLSearchParams(location.search);
+  const state = {
+    cats:   new Set(params.get('cat') ? [params.get('cat')] : []),
+    styles: new Set(),
+    mats:   new Set(),
+    prices: new Set(),
+    sort:   'pop',
+    shown:  9,
+  };
 
-if (!configured()) {
-  grid.innerHTML = '<div class="note">Supabase ещё не подключён — заполните ключи в <b>js/config.js</b>.</div>'
-} else {
-  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
-  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  const countOf = (fn) => MODELS.filter(fn).length;
 
-  const { data: cats } = await sb.from('categories').select('id,slug,title').order('sort_order')
-  allCats = cats || []
-
-  renderFilters()
-  load()
-
-  function renderFilters() {
-    const cur = allCats.find(c => c.slug === catSlug)
-    pageTitle.textContent = cur ? cur.title : 'Каталог'
-
-    filters.innerHTML =
-      `<a class="chip ${!catSlug ? 'is-on' : ''}" href="catalog.html">Все</a>` +
-      allCats.map(c =>
-        `<a class="chip ${c.slug === catSlug ? 'is-on' : ''}" href="catalog.html?cat=${encodeURIComponent(c.slug)}">${esc(c.title)}</a>`
-      ).join('')
+  function optRow(kind, slug, title, count) {
+    const on = state[kind].has(slug) ? 'checked' : '';
+    return `<label class="fopt"><input type="checkbox" data-kind="${kind}" data-slug="${slug}" ${on}><span>${title}</span><small>${count}</small></label>`;
   }
 
-  async function load() {
-    let q = sb.from('products').select(`
-      id, title, description, price, article,
-      dimensions, material, color, availability, category_id,
-      categories ( title ),
-      product_images ( url, alt, sort_order )
-    `).eq('is_active', true)
+  document.getElementById('fCat').innerHTML =
+    CATS.map(c => optRow('cats', c.slug, c.title, countOf(m => m.cat === c.slug))).join('');
+  document.getElementById('fStyle').innerHTML =
+    STYLES.map(s => optRow('styles', s.slug, s.title, countOf(m => m.style === s.slug))).join('');
+  document.getElementById('fMat').innerHTML =
+    MATERIALS.map(s => optRow('mats', s.slug, s.title, countOf(m => m.mat.includes(s.slug)))).join('');
+  document.getElementById('fPrice').innerHTML =
+    PRICES.map(p => optRow('prices', p.slug, p.title + ' сом', countOf(m => m.price >= p.min && m.price < p.max))).join('');
 
-    if (catSlug) {
-      const cat = allCats.find(c => c.slug === catSlug)
-      if (cat) q = q.eq('category_id', cat.id)
-    }
+  /* ---------- фильтрация ---------- */
+  function filtered() {
+    let list = MODELS.filter(m => {
+      if (state.cats.size   && !state.cats.has(m.cat)) return false;
+      if (state.styles.size && !state.styles.has(m.style)) return false;
+      if (state.mats.size   && !m.mat.some(x => state.mats.has(x))) return false;
+      if (state.prices.size && !Array.from(state.prices).some(slug => {
+        const p = PRICES.find(x => x.slug === slug);
+        return m.price >= p.min && m.price < p.max;
+      })) return false;
+      return true;
+    });
 
-    const { data, error } = await q.order('sort_order').order('created_at', { ascending: false })
-
-    if (error) {
-      grid.innerHTML = '<div class="note">Не удалось загрузить каталог. Напишите нам в WhatsApp.</div>'
-      return
-    }
-
-    counter.textContent = data.length ? `${data.length} поз.` : ''
-
-    if (!data.length) {
-      grid.innerHTML = '<div class="empty">В этой категории пока нет позиций.</div>'
-      return
-    }
-
-    grid.innerHTML = '<div class="grid">' + data.map(cardHTML).join('') + '</div>'
-    grid.querySelectorAll('[data-id]').forEach(el => {
-      el.addEventListener('click', () => openModal(data.find(p => p.id === el.dataset.id)))
-    })
+    const rank = m => (m.tag === 'hit' ? 0 : m.tag === 'new' ? 1 : 2);
+    if (state.sort === 'pop')  list.sort((a, b) => rank(a) - rank(b));
+    if (state.sort === 'new')  list.sort((a, b) => (b.tag === 'new') - (a.tag === 'new'));
+    if (state.sort === 'asc')  list.sort((a, b) => a.price - b.price);
+    if (state.sort === 'desc') list.sort((a, b) => b.price - a.price);
+    if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+    return list;
   }
 
-  function cardHTML(p) {
-    const img = bestImg(p)
-    return `
-      <article class="card" data-id="${p.id}" style="cursor:pointer">
-        <div class="card__img ${img ? '' : 'card__img--empty'}">
-          ${img ? `<img src="${img}" alt="${esc(p.title)}" loading="lazy">` : 'нет фото'}
+  const grid = document.getElementById('grid');
+  const shownEl = document.getElementById('shown');
+  const totalEl = document.getElementById('total');
+  const moreWrap = document.getElementById('moreWrap');
+
+  const cardHTML = m => `
+    <article class="model" data-id="${m.id}">
+      <div class="model__pic">
+        ${m.tag === 'new' ? '<span class="model__tag model__tag--new">Новинка</span>'
+          : m.tag === 'hit' ? '<span class="model__tag">Хит продаж</span>' : ''}
+        <img src="${m.img}" alt="${m.name}" loading="lazy">
+        <div class="model__hover">
+          <a href="#" data-open="${m.id}">Подробнее</a>
+          <a data-wa="Здравствуйте! Интересует ${m.name}">В шоурум</a>
         </div>
-        <div class="card__body">
-          <div class="card__cat">${esc(p.categories?.title || '')}</div>
-          <h3 class="card__title">${esc(p.title)}</h3>
-          ${p.article ? `<div class="card__art">Арт. ${esc(p.article)}</div>` : ''}
-          <div class="card__price">${fmtPrice(p.price)}</div>
-        </div>
-      </article>`
+      </div>
+      <div class="model__cat">${CATS.find(c => c.slug === m.cat)?.title ?? ''} · ${STYLES.find(s => s.slug === m.style)?.title ?? ''}</div>
+      <h3 class="model__title">${m.name}</h3>
+      <div class="model__specs">${m.specs}</div>
+      <div class="model__price"><span>Цена</span><b>от ${fmt(m.price)}</b></div>
+    </article>`;
+
+  function render() {
+    const list = filtered();
+    const visible = list.slice(0, state.shown);
+
+    totalEl.textContent = list.length;
+    shownEl.textContent = visible.length;
+
+    grid.innerHTML = list.length
+      ? visible.map(cardHTML).join('')
+      : `<div class="cat-empty">
+           <b>Ничего не нашлось</b>
+           <p>Попробуйте снять часть фильтров — или напишите нам, мы подберём модель под ваш запрос.</p>
+           <button class="btn btn--outline btn--sm" id="resetEmpty">Сбросить фильтры</button>
+         </div>`;
+
+    grid.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+    moreWrap.style.display = visible.length < list.length ? 'flex' : 'none';
+
+    const re = document.getElementById('resetEmpty');
+    if (re) re.onclick = resetAll;
+
+    // заголовок в зависимости от выбранной категории
+    const only = state.cats.size === 1 ? Array.from(state.cats)[0] : null;
+    const cat = only ? CATS.find(c => c.slug === only) : null;
+    document.getElementById('catTitle').innerHTML = cat ? cat.title : 'Каталог<br>коллекций';
+    document.getElementById('catDesc').textContent = cat
+      ? `${cat.note} Каждая модель может быть изменена под ваш интерьер: размеры, материал, оттенок и фурнитура.`
+      : '17 моделей, каждая из которых может быть изменена под ваш интерьер: размеры, материал, оттенок и фурнитура. Фотографии — из нашей павильонной съёмки.';
   }
 
-  function bestImg(p) {
-    const arr = (p.product_images || []).slice().sort((a, b) => a.sort_order - b.sort_order)
-    return arr[0]?.url || null
+  function resetAll() {
+    state.cats.clear(); state.styles.clear(); state.mats.clear(); state.prices.clear();
+    state.shown = 9;
+    document.querySelectorAll('#filters input[type=checkbox]').forEach(i => i.checked = false);
+    history.replaceState(null, '', location.pathname);
+    render();
   }
 
-  // ---------- модалка ----------
-  const modal = document.getElementById('modal')
+  document.getElementById('reset').onclick = resetAll;
+  document.getElementById('more').onclick = () => { state.shown += 9; render(); };
+  document.getElementById('sort').onchange = e => { state.sort = e.target.value; state.shown = 9; render(); };
 
-  function openModal(p) {
-    if (!p) return
-    const imgs = (p.product_images || []).slice().sort((a, b) => a.sort_order - b.sort_order)
+  document.getElementById('filters').addEventListener('change', e => {
+    const i = e.target.closest('input[type=checkbox]');
+    if (!i) return;
+    const set = state[i.dataset.kind];
+    i.checked ? set.add(i.dataset.slug) : set.delete(i.dataset.slug);
+    state.shown = 9;
+    render();
+  });
 
-    document.getElementById('mCat').textContent   = p.categories?.title || ''
-    document.getElementById('mTitle').textContent = p.title
-    document.getElementById('mPrice').textContent = fmtPrice(p.price)
-    document.getElementById('mDesc').textContent  = p.description || ''
+  render();
 
-    const specs = [
-      ['Артикул', p.article],
-      ['Размеры', p.dimensions],
-      ['Материал', p.material],
-      ['Цвет', p.color],
-      ['Наличие', p.availability],
-    ].filter(([, v]) => v)
+  /* ---------- модальное окно ---------- */
+  const modal = document.getElementById('modal');
 
-    document.getElementById('mSpecs').innerHTML = specs
-      .map(([k, v]) => `<div class="spec"><span>${k}</span><span>${esc(v)}</span></div>`).join('')
+  function open(id) {
+    const m = MODELS.find(x => x.id === Number(id));
+    if (!m) return;
 
-    const main   = document.getElementById('mImg')
-    const thumbs = document.getElementById('mThumbs')
+    document.getElementById('mImg').src = m.img;
+    document.getElementById('mImg').alt = m.name;
+    document.getElementById('mCat').textContent =
+      `${CATS.find(c => c.slug === m.cat)?.title ?? ''} · ${STYLES.find(s => s.slug === m.style)?.title ?? ''}`;
+    document.getElementById('mTitle').textContent = m.name;
+    document.getElementById('mPrice').textContent = 'от ' + fmt(m.price);
+    document.getElementById('mDesc').textContent = m.desc;
 
-    main.src = imgs[0]?.url || ''
-    main.alt = imgs[0]?.alt || p.title
+    const mats = m.mat.map(s => MATERIALS.find(x => x.slug === s)?.title).join(', ');
+    document.getElementById('mSpecs').innerHTML = `
+      <div><dt>Размеры</dt><dd>${m.dims}</dd></div>
+      <div><dt>Материалы</dt><dd>${mats}</dd></div>
+      <div><dt>Стиль</dt><dd>${STYLES.find(s => s.slug === m.style)?.title}</dd></div>
+      <div><dt>Изготовление</dt><dd>14–25 дней</dd></div>
+      <div><dt>Гарантия</dt><dd>5 лет</dd></div>`;
 
-    thumbs.innerHTML = imgs.length > 1
-      ? imgs.map((im, i) =>
-          `<img src="${im.url}" alt="${esc(im.alt || p.title)}" class="${i === 0 ? 'is-on' : ''}">`
-        ).join('')
-      : ''
+    document.getElementById('mWa').href =
+      waLink(`Здравствуйте! Интересует ${m.name} (от ${fmt(m.price)}). Пришлите, пожалуйста, условия.`);
 
-    thumbs.querySelectorAll('img').forEach(t => t.addEventListener('click', () => {
-      main.src = t.src
-      thumbs.querySelectorAll('img').forEach(x => x.classList.remove('is-on'))
-      t.classList.add('is-on')
-    }))
-
-    const msg = `Здравствуйте! Интересует «${p.title}»${p.article ? ' (арт. ' + p.article + ')' : ''}`
-    document.getElementById('mWa').href = waLink(msg)
-
-    modal.classList.add('is-open')
-    document.body.style.overflow = 'hidden'
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
   }
 
-  function closeModal() {
-    modal.classList.remove('is-open')
-    document.body.style.overflow = ''
+  function close() {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
   }
 
-  document.getElementById('modalClose').addEventListener('click', closeModal)
-  modal.addEventListener('click', e => { if (e.target === modal) closeModal() })
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() })
-}
+  grid.addEventListener('click', e => {
+    const openBtn = e.target.closest('[data-open]');
+    if (openBtn) { e.preventDefault(); open(openBtn.dataset.open); return; }
+    if (e.target.closest('[data-wa]')) return;
+    const card = e.target.closest('.model');
+    if (card) open(card.dataset.id);
+  });
+
+  document.getElementById('modalClose').onclick = close;
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  if (params.get('id')) open(params.get('id'));
+})();
 </script>
 </body>
 </html>
