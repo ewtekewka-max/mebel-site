@@ -17,7 +17,7 @@ export const CONTACTS = {
 // Взять в Supabase → Project Settings → API
 // anon key публичный, это нормально — доступ ограничен политиками RLS
 export const SUPABASE_URL      = 'https://cgrjsjpttpnaoscuthet.supabase.co/rest/v1/';
-export const SUPABASE_ANON_KEY = 'sb_publishable_03Ek77mQ1jPS8tgtrZtUMw_zJ4vGFNi';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNncmpzanB0dHBuYW9zY3V0aGV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzcxMjcsImV4cCI6MjExMjQxMzEyN30.4FpMp6mtClhv9sZ7TcGQI5sdQhDXcyoTzB7WyH6LfMk';
 
 export const CURRENCY = 'сом';
 
