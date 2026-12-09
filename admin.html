@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка — каталог</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+
+<header class="admin__bar">
+  <strong>Админка каталога</strong>
+  <button id="logout" class="hidden">Выйти</button>
+</header>
+
+<!-- ============ ВХОД ============ -->
+<section id="auth" class="panel" style="max-width:420px">
+  <h1>Вход</h1>
+  <form id="loginForm">
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit" style="width:100%;justify-content:center">Войти</button>
+    <p class="err" id="authErr" style="margin-top:12px"></p>
+  </form>
+</section>
+
+<!-- ============ ПРИЛОЖЕНИЕ ============ -->
+<main id="app" class="hidden">
+
+  <!-- форма позиции -->
+  <section class="panel">
+    <h2 id="formTitle">Новая позиция</h2>
+    <form id="productForm">
+      <input type="hidden" id="pid">
+
+      <div class="field--row">
+        <div class="field">
+          <label for="title">Название *</label>
+          <input id="title" required placeholder="Кухня «Милан»">
+        </div>
+        <div class="field">
+          <label for="category_id">Категория</label>
+          <select id="category_id"><option value="">— без категории —</option></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Описание</label>
+        <textarea id="description" placeholder="Материалы, фурнитура, особенности"></textarea>
+      </div>
+
+      <div class="field--row3">
+        <div class="field">
+          <label for="price">Цена, сом (пусто = по запросу)</label>
+          <input id="price" type="number" step="1" min="0" placeholder="45000">
+        </div>
+        <div class="field">
+          <label for="article">Артикул</label>
+          <input id="article" placeholder="K-102">
+        </div>
+        <div class="field">
+          <label for="sort_order">Порядок вывода</label>
+          <input id="sort_order" type="number" step="1" value="0">
+        </div>
+      </div>
+
+      <div class="field--row3">
+        <div class="field">
+          <label for="dimensions">Размеры</label>
+          <input id="dimensions" placeholder="180 × 90 × 75 см">
+        </div>
+        <div class="field">
+          <label for="material">Материал</label>
+          <input id="material" placeholder="ЛДСП, МДФ">
+        </div>
+        <div class="field">
+          <label for="color">Цвет</label>
+          <input id="color" placeholder="Дуб сонома">
+        </div>
+      </div>
+
+      <div class="field--row">
+        <div class="field">
+          <label for="availability">Наличие</label>
+          <select id="availability">
+            <option value="в наличии">в наличии</option>
+            <option value="под заказ">под заказ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="is_active">Показывать на сайте</label>
+          <select id="is_active">
+            <option value="true">Да, опубликована</option>
+            <option value="false">Нет, скрыть</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn" type="submit" id="saveBtn">Сохранить</button>
+        <button class="mini hidden" type="button" id="cancelEdit">Отменить редактирование</button>
+        <span id="formMsg" class="ok"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- фото -->
+  <section class="panel hidden" id="photosPanel">
+    <h2>Фото позиции</h2>
+    <div class="drop" id="drop">
+      Перетащите фото сюда или нажмите, чтобы выбрать<br>
+      <small>JPG, PNG, HEIC. Сжимаются автоматически до 1600px</small>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple class="hidden">
+    <div class="photos" id="photos"></div>
+    <p class="ok" id="photoMsg"></p>
+  </section>
+
+  <!-- список -->
+  <section class="panel">
+    <h2>Позиции <span id="count" style="color:var(--muted);font-weight:400;font-size:15px"></span></h2>
+    <div class="toolbar">
+      <select id="filterCat"><option value="">Все категории</option></select>
+      <input id="search" placeholder="Поиск по названию или артикулу">
+    </div>
+    <div id="list"><div class="spinner">Загрузка…</div></div>
+  </section>
+</main>
+
+<script type="module">
+import { SUPABASE_URL, SUPABASE_ANON_KEY, configured } from './js/config.js'
+
+const $ = id => document.getElementById(id)
+
+if (!configured()) {
+  $('auth').innerHTML = '<div class="note">Заполните <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> в файле <b>js/config.js</b>.</div>'
+  throw new Error('Supabase не настроен')
+}
+
+const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+let categories = []
+let products = []
+let editingId = null
+let dragged = false
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+))
+
+// ============ АВТОРИЗАЦИЯ ============
+const { data: { session } } = await sb.auth.getSession()
+if (session) start()
+
+async function start() {
+  const { data: isAdmin } = await sb.rpc('is_admin')
+  if (!isAdmin) {
+    $('authErr').textContent = 'Аккаунт существует, но не назначен админом. См. schema.sql — insert в profiles.'
+    $('auth').classList.remove('hidden')
+    return
+  }
+  $('auth').classList.add('hidden')
+  $('app').classList.remove('hidden')
+  $('logout').classList.remove('hidden')
+
+  const { data } = await sb.from('categories').select('id,title,slug').order('sort_order')
+  categories = data || []
+
+  const opts = categories.map(c => `<option value="${c.id}">${esc(c.title)}</option>`).join('')
+  $('category_id').insertAdjacentHTML('beforeend', opts)
+  $('filterCat').insertAdjacentHTML('beforeend', opts)
+
+  loadList()
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault()
+  $('authErr').textContent = ''
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  })
+  if (error) {
+    $('authErr').textContent = 'Неверный email или пароль'
+    return
+  }
+  start()
+})
+
+$('logout').addEventListener('click', async () => {
+  await sb.auth.signOut()
+  location.reload()
+})
+
+// ============ СПИСОК ============
+async function loadList() {
+  let q = sb.from('products')
+    .select('id,title,article,price,is_active,sort_order,category_id,categories(title),product_images(url,sort_order)')
+
+  const f = $('filterCat').value
+  const s = $('search').value.trim()
+  if (f) q = q.eq('category_id', f)
+  if (s) q = q.or(`title.ilike.%${s}%,article.ilike.%${s}%`)
+
+  const { data, error } = await q.order('sort_order').order('created_at', { ascending: false })
+  if (error) {
+    $('list').innerHTML = '<p class="err">Ошибка загрузки: ' + esc(error.message) + '</p>'
+    return
+  }
+
+  products = data
+  $('count').textContent = data.length ? `— ${data.length}` : ''
+
+  if (!data.length) {
+    $('list').innerHTML = '<div class="empty">Пока нет позиций. Добавьте первую в форме выше.</div>'
+    return
+  }
+
+  $('list').innerHTML = data.map(p => {
+    const img = (p.product_images || []).slice().sort((a, b) => a.sort_order - b.sort_order)[0]
+    return `
+      <div class="row-item">
+        <div>${img
+          ? `<img class="row-item__thumb" src="${img.url}" alt="">`
+          : `<div class="row-item__thumb"></div>`}</div>
+        <div>
+          <div class="row-item__t">${esc(p.title)}</div>
+          <div class="row-item__m">
+            ${esc(p.categories?.title || 'без категории')}
+            ${p.article ? ' · арт. ' + esc(p.article) : ''}
+            · ${p.price == null ? 'по запросу' : new Intl.NumberFormat('ru-RU').format(p.price) + ' сом'}
+          </div>
+          <div style="margin-top:4px">
+            <span class="badge ${p.is_active ? 'badge--on' : 'badge--off'}">${p.is_active ? 'на сайте' : 'скрыта'}</span>
+          </div>
+        </div>
+        <div class="row-item__acts">
+          <button class="mini" data-edit="${p.id}">Править</button>
+          <button class="mini" data-toggle="${p.id}">${p.is_active ? 'Скрыть' : 'Показать'}</button>
+          <button class="mini mini--danger" data-del="${p.id}">Удалить</button>
+        </div>
+      </div>`
+  }).join('')
+
+  $('list').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editProduct(b.dataset.edit))
+  $('list').querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => toggleProduct(b.dataset.toggle))
+  $('list').querySelectorAll('[data-del]').forEach(b => b.onclick = () => deleteProduct(b.dataset.del))
+}
+
+$('filterCat').addEventListener('change', loadList)
+$('search').addEventListener('input', debounce(loadList, 350))
+
+function debounce(fn, ms) {
+  let t
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms) }
+}
+
+// ============ ФОРМА ============
+$('productForm').addEventListener('submit', async e => {
+  e.preventDefault()
+  const payload = {
+    title:        $('title').value.trim(),
+    category_id:  $('category_id').value || null,
+    description:  $('description').value.trim() || null,
+    price:        $('price').value === '' ? null : Number($('price').value),
+    article:      $('article').value.trim() || null,
+    dimensions:   $('dimensions').value.trim() || null,
+    material:     $('material').value.trim() || null,
+    color:        $('color').value.trim() || null,
+    availability: $('availability').value,
+    is_active:    $('is_active').value === 'true',
+    sort_order:   Number($('sort_order').value || 0),
+  }
+
+  $('saveBtn').disabled = true
+  $('formMsg').textContent = ''
+
+  let error, id = editingId
+
+  if (editingId) {
+    ({ error } = await sb.from('products').update(payload).eq('id', editingId))
+  } else {
+    const res = await sb.from('products').insert(payload).select('id').single()
+    error = res.error
+    id = res.data?.id
+  }
+
+  $('saveBtn').disabled = false
+
+  if (error) {
+    $('formMsg').className = 'err'
+    $('formMsg').textContent = 'Ошибка: ' + error.message
+    return
+  }
+
+  if (!editingId) {
+    editingId = id
+    $('pid').value = id
+    $('formTitle').textContent = 'Позиция сохранена — добавьте фото'
+    $('cancelEdit').classList.remove('hidden')
+    $('photosPanel').classList.remove('hidden')
+    loadPhotos()
+  }
+
+  $('formMsg').className = 'ok'
+  $('formMsg').textContent = 'Сохранено'
+  setTimeout(() => $('formMsg').textContent = '', 2500)
+  loadList()
+})
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id)
+  if (!p) return
+  editingId = id
+  $('pid').value = id
+  $('formTitle').textContent = 'Редактирование: ' + p.title
+  $('title').value = p.title || ''
+  $('category_id').value = p.category_id || ''
+  $('description').value = p.description ?? ''
+  $('price').value = p.price ?? ''
+  $('article').value = p.article ?? ''
+  $('dimensions').value = p.dimensions ?? ''
+  $('material').value = p.material ?? ''
+  $('color').value = p.color ?? ''
+  $('availability').value = p.availability || 'в наличии'
+  $('is_active').value = String(p.is_active)
+  $('sort_order').value = p.sort_order ?? 0
+  $('cancelEdit').classList.remove('hidden')
+  $('photosPanel').classList.remove('hidden')
+  loadPhotos()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+$('cancelEdit').addEventListener('click', resetForm)
+
+function resetForm() {
+  editingId = null
+  $('productForm').reset()
+  $('pid').value = ''
+  $('sort_order').value = 0
+  $('formTitle').textContent = 'Новая позиция'
+  $('cancelEdit').classList.add('hidden')
+  $('photosPanel').classList.add('hidden')
+  $('photos').innerHTML = ''
+  $('formMsg').textContent = ''
+}
+
+// ============ ФОТО ============
+const drop = $('drop')
+const fileInput = $('fileInput')
+
+drop.addEventListener('click', () => fileInput.click())
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('is-over') })
+drop.addEventListener('dragleave', () => drop.classList.remove('is-over'))
+drop.addEventListener('drop', e => {
+  e.preventDefault()
+  drop.classList.remove('is-over')
+  uploadFiles([...e.dataTransfer.files])
+})
+fileInput.addEventListener('change', () => {
+  uploadFiles([...fileInput.files])
+  fileInput.value = ''
+})
+
+async function compress(file, max = 1600, quality = 0.82) {
+  try {
+    const bmp = await createImageBitmap(file)
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height))
+    const w = Math.round(bmp.width * k)
+    const h = Math.round(bmp.height * k)
+    const canvas = new OffscreenCanvas(w, h)
+    canvas.getContext('2d').drawImage(bmp, 0, 0, w, h)
+    return await canvas.convertToBlob({ type: 'image/webp', quality })
+  } catch {
+    return file // если браузер не умеет — грузим как есть
+  }
+}
+
+async function uploadFiles(files) {
+  if (!editingId) { alert('Сначала сохраните позицию'); return }
+  const imgs = files.filter(f => f.type.startsWith('image/'))
+  if (!imgs.length) return
+
+  $('photoMsg').textContent = `Загрузка 0/${imgs.length}…`
+
+  const { data: exist } = await sb.from('product_images')
+    .select('sort_order').eq('product_id', editingId)
+  let next = exist?.length ? Math.max(...exist.map(x => x.sort_order)) + 1 : 0
+
+  let done = 0
+  for (const f of imgs) {
+    const blob = await compress(f)
+    const ext = blob.type === 'image/webp' ? 'webp' : 'jpg'
+    const path = `${editingId}/${crypto.randomUUID()}.${ext}`
+
+    const { error: upErr } = await sb.storage.from('photos')
+      .upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false })
+
+    if (upErr) {
+      $('photoMsg').className = 'err'
+      $('photoMsg').textContent = 'Ошибка загрузки: ' + upErr.message
+      continue
+    }
+
+    const { data: pub } = sb.storage.from('photos').getPublicUrl(path)
+
+    await sb.from('product_images').insert({
+      product_id: editingId,
+      url: pub.publicUrl,
+      storage_path: path,
+      alt: $('title').value.trim() || null,
+      sort_order: next++
+    })
+
+    done++
+    $('photoMsg').textContent = `Загрузка ${done}/${imgs.length}…`
+  }
+
+  $('photoMsg').className = 'ok'
+  $('photoMsg').textContent = done ? `Готово: ${done} фото` : ''
+  loadPhotos()
+  loadList()
+}
+
+async function loadPhotos() {
+  const { data } = await sb.from('product_images')
+    .select('id,url,storage_path,alt,sort_order')
+    .eq('product_id', editingId)
+    .order('sort_order')
+
+  if (!data?.length) {
+    $('photos').innerHTML = '<p class="note">Фото пока нет. Первое загруженное станет обложкой.</p>'
+    return
+  }
+
+  $('photos').innerHTML = data.map((p, i) => `
+    <div class="photo">
+      <img src="${p.url}" alt="${esc(p.alt || '')}">
+      <div class="photo__bar">
+        <button data-cover="${p.id}" ${i === 0 ? 'disabled' : ''}>${i === 0 ? 'обложка' : 'на 1-е'}</button>
+        <button data-delimg="${p.id}" style="color:#c0392b">✕</button>
+      </div>
+    </div>`).join('')
+
+  $('photos').querySelectorAll('[data-cover]').forEach(b =>
+    b.onclick = () => setCover(b.dataset.cover))
+  $('photos').querySelectorAll('[data-delimg]').forEach(b =>
+    b.onclick = () => deletePhoto(b.dataset.delimg))
+}
+
+async function setCover(imgId) {
+  const { data } = await sb.from('product_images')
+    .select('id,sort_order').eq('product_id', editingId).order('sort_order')
+
+  const ordered = [data.find(x => x.id === imgId), ...data.filter(x => x.id !== imgId)]
+  for (let i = 0; i < ordered.length; i++) {
+    await sb.from('product_images').update({ sort_order: i }).eq('id', ordered[i].id)
+  }
+  loadPhotos()
+  loadList()
+}
+
+async function deletePhoto(imgId) {
+  if (!confirm('Удалить фото?')) return
+  const { data } = await sb.from('product_images')
+    .select('storage_path,url').eq('id', imgId).single()
+
+  let path = data?.storage_path
+  if (!path && data?.url) {
+    // страховка: путь достаём из публичного URL
+    const m = data.url.split('/photos/')[1]
+    if (m) path = decodeURIComponent(m)
+  }
+
+  if (path) await sb.storage.from('photos').remove([path])
+  await sb.from('product_images').delete().eq('id', imgId)
+  loadPhotos()
+  loadList()
+}
+
+// ============ УДАЛЕНИЕ ПОЗИЦИИ ============
+async function toggleProduct(id) {
+  const p = products.find(x => x.id === id)
+  if (!p) return
+  await sb.from('products').update({ is_active: !p.is_active }).eq('id', id)
+  loadList()
+}
+
+async function deleteProduct(id) {
+  const p = products.find(x => x.id === id)
+  if (!confirm(`Удалить «${p.title}» вместе со всеми фото? Это необратимо.`)) return
+
+  const { data: imgs } = await sb.from('product_images')
+    .select('storage_path,url').eq('product_id', id)
+
+  const paths = (imgs || [])
+    .map(i => i.storage_path || i.url?.split('/photos/')[1])
+    .filter(Boolean)
+    .map(p => decodeURIComponent(p))
+
+  if (paths.length) await sb.storage.from('photos').remove(paths)
+
+  const { error } = await sb.from('products').delete().eq('id', id)
+  if (error) { alert('Ошибка удаления: ' + error.message); return }
+
+  if (editingId === id) resetForm()
+  loadList()
+}
+</script>
+</body>
+</html>

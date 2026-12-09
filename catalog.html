@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — Мебель на заказ, Бишкек</title>
+<meta name="description" content="Каталог мебели на заказ: кухни, спальни, шкафы, гостиные. Цены, размеры, материалы.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a href="index.html" class="logo">Мебель</a>
+    <nav class="top__nav">
+      <a href="catalog.html">Каталог</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2 id="pageTitle">Каталог</h2>
+      <span id="counter" style="color:var(--muted);font-size:14px"></span>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div id="grid"><div class="spinner">Загрузка…</div></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© <span id="year"></span> Мебель на заказ, Бишкек</span>
+    <span><a data-tel data-c="phoneDisplay"></a></span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Здравствуйте! Пишу с сайта" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.5.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<!-- модалка позиции -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal__box">
+    <button class="modal__close" id="modalClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal__grid">
+      <div class="modal__photos">
+        <div class="modal__main"><img id="mImg" alt=""></div>
+        <div class="modal__thumbs" id="mThumbs"></div>
+      </div>
+      <div class="modal__body">
+        <div class="card__cat" id="mCat"></div>
+        <h3 id="mTitle"></h3>
+        <div class="price" id="mPrice"></div>
+        <div id="mSpecs"></div>
+        <p class="modal__desc" id="mDesc"></p>
+        <a class="btn btn--wa" id="mWa" target="_blank" rel="noopener">Уточнить в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { applyContacts, configured, fmtPrice, SUPABASE_URL, SUPABASE_ANON_KEY, waLink } from './js/config.js'
+
+applyContacts()
+document.getElementById('year').textContent = new Date().getFullYear()
+
+const grid     = document.getElementById('grid')
+const filters  = document.getElementById('filters')
+const counter  = document.getElementById('counter')
+const pageTitle= document.getElementById('pageTitle')
+
+const catSlug = new URLSearchParams(location.search).get('cat') || ''
+let allCats = []
+
+if (!configured()) {
+  grid.innerHTML = '<div class="note">Supabase ещё не подключён — заполните ключи в <b>js/config.js</b>.</div>'
+} else {
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+  const { data: cats } = await sb.from('categories').select('slug,title').order('sort_order')
+  allCats = cats || []
+  renderFilters()
+  load()
+
+  function renderFilters() {
+    const cur = allCats.find(c => c.slug === catSlug)
+    pageTitle.textContent = cur ? cur.title : 'Каталог'
+
+    filters.innerHTML =
+      `<a class="chip ${!catSlug ? 'is-on' : ''}" href="catalog.html">Все</a>` +
+      allCats.map(c =>
+        `<a class="chip ${c.slug === catSlug ? 'is-on' : ''}" href="catalog.html?cat=${encodeURIComponent(c.slug)}">${c.title}</a>`
+      ).join('')
+  }
+
+  async function load() {
+    let q = sb.from('products').select(`
+      id, title, slug, description, price, article,
+      dimensions, material, color, availability, category_id,
+      categories ( slug, title ),
+      product_images ( url, alt, sort_order )
+    `).eq('is_active', true)
+
+    if (catSlug) {
+      const cat = allCats.find(c => c.slug === catSlug)
+      if (cat) {
+        const { data: full } = await sb.from('categories').select('id').eq('slug', catSlug).single()
+        if (full) q = q.eq('category_id', full.id)
+      }
+    }
+
+    const { data, error } = await q.order('sort_order').order('created_at', { ascending: false })
+
+    if (error) {
+      grid.innerHTML = '<div class="note">Не удалось загрузить каталог. Напишите нам в WhatsApp.</div>'
+      return
+    }
+
+    counter.textContent = data.length ? `${data.length} поз.` : ''
+
+    if (!data.length) {
+      grid.innerHTML = '<div class="empty">В этой категории пока нет позиций.</div>'
+      return
+    }
+
+    grid.innerHTML = '<div class="grid">' + data.map(cardHTML).join('') + '</div>'
+    grid.querySelectorAll('[data-id]').forEach(el => {
+      el.addEventListener('click', () => openModal(data.find(p => p.id === el.dataset.id)))
+    })
+  }
+
+  function cardHTML(p) {
+    const img = bestImg(p)
+    return `
+      <article class="card" data-id="${p.id}" style="cursor:pointer">
+        <div class="card__img ${img ? '' : 'card__img--empty'}">
+          ${img ? `<img src="${img}" alt="${esc(p.title)}" loading="lazy">` : 'нет фото'}
+        </div>
+        <div class="card__body">
+          <div class="card__cat">${esc(p.categories?.title || '')}</div>
+          <h3 class="card__title">${esc(p.title)}</h3>
+          ${p.article ? `<div class="card__art">Арт. ${esc(p.article)}</div>` : ''}
+          <div class="card__price">${fmtPrice(p.price)}</div>
+        </div>
+      </article>`
+  }
+
+  function bestImg(p) {
+    const arr = (p.product_images || []).slice().sort((a, b) => a.sort_order - b.sort_order)
+    return arr[0]?.url || null
+  }
+
+  // ---------- модалка ----------
+  const modal = document.getElementById('modal')
+
+  function openModal(p) {
+    if (!p) return
+    const imgs = (p.product_images || []).slice().sort((a, b) => a.sort_order - b.sort_order)
+
+    document.getElementById('mCat').textContent   = p.categories?.title || ''
+    document.getElementById('mTitle').textContent = p.title
+    document.getElementById('mPrice').textContent = fmtPrice(p.price)
+    document.getElementById('mDesc').textContent  = p.description || ''
+
+    const specs = [
+      ['Артикул', p.article],
+      ['Размеры', p.dimensions],
+      ['Материал', p.material],
+      ['Цвет', p.color],
+      ['Наличие', p.availability],
+    ].filter(([, v]) => v)
+
+    document.getElementById('mSpecs').innerHTML = specs
+      .map(([k, v]) => `<div class="spec"><span>${k}</span><span>${esc(v)}</span></div>`).join('')
+
+    const main = document.getElementById('mImg')
+    const thumbs = document.getElementById('mThumbs')
+
+    main.src = imgs[0]?.url || ''
+    main.alt = imgs[0]?.alt || p.title
+
+    thumbs.innerHTML = imgs.length > 1
+      ? imgs.map((im, i) =>
+          `<img src="${im.url}" alt="${esc(im.alt || p.title)}" data-i="${i}" class="${i === 0 ? 'is-on' : ''}">`
+        ).join('')
+      : ''
+
+    thumbs.querySelectorAll('img').forEach(t => t.addEventListener('click', () => {
+      main.src = t.src
+      thumbs.querySelectorAll('img').forEach(x => x.classList.remove('is-on'))
+      t.classList.add('is-on')
+    }))
+
+    const msg = `Здравствуйте! Интересует «${p.title}»${p.article ? ' (арт. ' + p.article + ')' : ''}`
+    const wa = document.getElementById('mWa')
+    wa.href = waLink(msg)
+
+    modal.classList.add('is-open')
+    document.body.style.overflow = 'hidden'
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open')
+    document.body.style.overflow = ''
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal)
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal() })
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() })
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+))
+</script>
+</body>
+</html>

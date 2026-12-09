@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мебель на заказ — Бишкек</title>
+<meta name="description" content="Кухни, спальни, шкафы и гостиные на заказ в Бишкеке. Каталог с ценами, изготовление по размерам.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a href="index.html" class="logo">Мебель</a>
+    <nav class="top__nav">
+      <a href="catalog.html">Каталог</a>
+      <a href="#cats">Категории</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Мебель на заказ в Бишкеке</h1>
+    <p>Кухни, спальни, шкафы и гостиные. Изготавливаем по вашим размерам, показываем реальные цены и сроки.</p>
+    <div class="hero__cta">
+      <a href="catalog.html" class="btn">Смотреть каталог</a>
+      <a class="btn btn--wa" data-wa="Здравствуйте! Пишу с сайта, хочу узнать по мебели">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.5.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cats">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2>Категории</h2>
+      <a href="catalog.html" class="btn btn--ghost btn--sm">Весь каталог</a>
+    </div>
+    <div class="cats" id="catList">
+      <div class="spinner">Загрузка…</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec__head"><h2>Почему мы</h2></div>
+    <div class="cats">
+      <div class="cat"><strong>Свои размеры</strong><span>Подгоняем под вашу нишу и планировку</span></div>
+      <div class="cat"><strong>Срок 14–25 дней</strong><span>Точный срок называем при заказе</span></div>
+      <div class="cat"><strong>Замер бесплатно</strong><span>Выезжаем по Бишкеку</span></div>
+      <div class="cat"><strong>Гарантия</strong><span>На фурнитуру и корпус</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="sec__head"><h2>Контакты</h2></div>
+    <div class="contacts">
+      <dl class="contact-list">
+        <div>
+          <dt>Телефон</dt>
+          <dd><a data-tel data-c="phoneDisplay"></a></dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a class="btn btn--wa btn--sm" data-wa="Здравствуйте! Пишу с сайта">Написать в WhatsApp</a></dd>
+        </div>
+        <div>
+          <dt>Адрес</dt>
+          <dd><a data-map data-c="address"></a></dd>
+        </div>
+        <div>
+          <dt>Часы работы</dt>
+          <dd data-c="hours"></dd>
+        </div>
+      </dl>
+      <div class="note">
+        Приезжайте в шоурум — покажем образцы материалов и фурнитуры, посчитаем стоимость на месте.
+        По всем вопросам быстрее всего отвечаем в WhatsApp.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© <span id="year"></span> Мебель на заказ, Бишкек</span>
+    <span><a data-tel data-c="phoneDisplay"></a></span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Здравствуйте! Пишу с сайта" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.5.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script type="module">
+import { applyContacts, configured, SUPABASE_URL, SUPABASE_ANON_KEY } from './js/config.js'
+
+applyContacts()
+document.getElementById('year').textContent = new Date().getFullYear()
+
+// категории тянем из базы, чтобы кнопки совпадали с реальными
+if (configured()) {
+  try {
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
+    const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+    const { data: cats } = await sb.from('categories').select('slug,title').order('sort_order')
+    const { count } = await sb.from('products').select('*', { count: 'exact', head: true }).eq('is_active', true)
+
+    if (cats?.length) {
+      document.getElementById('catList').innerHTML = cats.map(c => `
+        <a class="cat" href="catalog.html?cat=${encodeURIComponent(c.slug)}">
+          <strong>${c.title}</strong>
+          <span>Смотреть позиции →</span>
+        </a>`).join('')
+    } else {
+      document.getElementById('catList').innerHTML =
+        '<div class="note">Категории пока не заполнены. Добавьте их в админке.</div>'
+    }
+  } catch (e) {
+    document.getElementById('catList').innerHTML =
+      '<div class="note">Каталог временно недоступен. Напишите нам в WhatsApp — подскажем наличие и цены.</div>'
+  }
+} else {
+  document.getElementById('catList').innerHTML =
+    '<div class="note">Supabase ещё не подключён: заполните <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> в файле <b>js/config.js</b>.</div>'
+}
+</script>
+</body>
+</html>
