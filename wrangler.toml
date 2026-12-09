@@ -1,0 +1,8 @@
+# Конфиг для Cloudflare Workers — раздаёт папку репозитория как статический сайт.
+# Файл должен лежать в КОРНЕ репозитория, рядом с index.html.
+
+name = "alians-mebel"
+compatibility_date = "2024-09-23"
+
+[assets]
+directory = "./"
