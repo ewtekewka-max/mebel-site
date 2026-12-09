@@ -14,7 +14,6 @@
   <button id="logout" class="hidden">Выйти</button>
 </header>
 
-<!-- ============ ВХОД ============ -->
 <section id="auth" class="panel" style="max-width:420px">
   <h1>Вход</h1>
   <form id="loginForm">
@@ -31,15 +30,11 @@
   </form>
 </section>
 
-<!-- ============ ПРИЛОЖЕНИЕ ============ -->
 <main id="app" class="hidden">
 
-  <!-- форма позиции -->
   <section class="panel">
     <h2 id="formTitle">Новая позиция</h2>
     <form id="productForm">
-      <input type="hidden" id="pid">
-
       <div class="field--row">
         <div class="field">
           <label for="title">Название *</label>
@@ -111,7 +106,6 @@
     </form>
   </section>
 
-  <!-- фото -->
   <section class="panel hidden" id="photosPanel">
     <h2>Фото позиции</h2>
     <div class="drop" id="drop">
@@ -123,7 +117,6 @@
     <p class="ok" id="photoMsg"></p>
   </section>
 
-  <!-- список -->
   <section class="panel">
     <h2>Позиции <span id="count" style="color:var(--muted);font-weight:400;font-size:15px"></span></h2>
     <div class="toolbar">
@@ -139,6 +132,10 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY, configured } from './js/config.js'
 
 const $ = id => document.getElementById(id)
 
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+))
+
 if (!configured()) {
   $('auth').innerHTML = '<div class="note">Заполните <b>SUPABASE_URL</b> и <b>SUPABASE_ANON_KEY</b> в файле <b>js/config.js</b>.</div>'
   throw new Error('Supabase не настроен')
@@ -150,21 +147,16 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 let categories = []
 let products = []
 let editingId = null
-let dragged = false
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
-))
-
-// ============ АВТОРИЗАЦИЯ ============
+// ---------- АВТОРИЗАЦИЯ ----------
 const { data: { session } } = await sb.auth.getSession()
 if (session) start()
 
 async function start() {
   const { data: isAdmin } = await sb.rpc('is_admin')
   if (!isAdmin) {
-    $('authErr').textContent = 'Аккаунт существует, но не назначен админом. См. schema.sql — insert в profiles.'
     $('auth').classList.remove('hidden')
+    $('authErr').textContent = 'Аккаунт есть, но не назначен админом. Выполните insert в profiles (см. schema.sql).'
     return
   }
   $('auth').classList.add('hidden')
@@ -200,7 +192,7 @@ $('logout').addEventListener('click', async () => {
   location.reload()
 })
 
-// ============ СПИСОК ============
+// ---------- СПИСОК ----------
 async function loadList() {
   let q = sb.from('products')
     .select('id,title,article,price,is_active,sort_order,category_id,categories(title),product_images(url,sort_order)')
@@ -263,7 +255,7 @@ function debounce(fn, ms) {
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms) }
 }
 
-// ============ ФОРМА ============
+// ---------- ФОРМА ----------
 $('productForm').addEventListener('submit', async e => {
   e.preventDefault()
   const payload = {
@@ -303,7 +295,6 @@ $('productForm').addEventListener('submit', async e => {
 
   if (!editingId) {
     editingId = id
-    $('pid').value = id
     $('formTitle').textContent = 'Позиция сохранена — добавьте фото'
     $('cancelEdit').classList.remove('hidden')
     $('photosPanel').classList.remove('hidden')
@@ -320,7 +311,6 @@ function editProduct(id) {
   const p = products.find(x => x.id === id)
   if (!p) return
   editingId = id
-  $('pid').value = id
   $('formTitle').textContent = 'Редактирование: ' + p.title
   $('title').value = p.title || ''
   $('category_id').value = p.category_id || ''
@@ -344,7 +334,6 @@ $('cancelEdit').addEventListener('click', resetForm)
 function resetForm() {
   editingId = null
   $('productForm').reset()
-  $('pid').value = ''
   $('sort_order').value = 0
   $('formTitle').textContent = 'Новая позиция'
   $('cancelEdit').classList.add('hidden')
@@ -353,7 +342,7 @@ function resetForm() {
   $('formMsg').textContent = ''
 }
 
-// ============ ФОТО ============
+// ---------- ФОТО ----------
 const drop = $('drop')
 const fileInput = $('fileInput')
 
@@ -380,7 +369,7 @@ async function compress(file, max = 1600, quality = 0.82) {
     canvas.getContext('2d').drawImage(bmp, 0, 0, w, h)
     return await canvas.convertToBlob({ type: 'image/webp', quality })
   } catch {
-    return file // если браузер не умеет — грузим как есть
+    return file
   }
 }
 
@@ -389,6 +378,7 @@ async function uploadFiles(files) {
   const imgs = files.filter(f => f.type.startsWith('image/'))
   if (!imgs.length) return
 
+  $('photoMsg').className = 'ok'
   $('photoMsg').textContent = `Загрузка 0/${imgs.length}…`
 
   const { data: exist } = await sb.from('product_images')
@@ -475,7 +465,6 @@ async function deletePhoto(imgId) {
 
   let path = data?.storage_path
   if (!path && data?.url) {
-    // страховка: путь достаём из публичного URL
     const m = data.url.split('/photos/')[1]
     if (m) path = decodeURIComponent(m)
   }
@@ -486,7 +475,7 @@ async function deletePhoto(imgId) {
   loadList()
 }
 
-// ============ УДАЛЕНИЕ ПОЗИЦИИ ============
+// ---------- УДАЛЕНИЕ / СКРЫТИЕ ----------
 async function toggleProduct(id) {
   const p = products.find(x => x.id === id)
   if (!p) return

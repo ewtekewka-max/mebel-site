@@ -105,14 +105,12 @@ import { applyContacts, configured, SUPABASE_URL, SUPABASE_ANON_KEY } from './js
 applyContacts()
 document.getElementById('year').textContent = new Date().getFullYear()
 
-// категории тянем из базы, чтобы кнопки совпадали с реальными
 if (configured()) {
   try {
     const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
     const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 
     const { data: cats } = await sb.from('categories').select('slug,title').order('sort_order')
-    const { count } = await sb.from('products').select('*', { count: 'exact', head: true }).eq('is_active', true)
 
     if (cats?.length) {
       document.getElementById('catList').innerHTML = cats.map(c => `

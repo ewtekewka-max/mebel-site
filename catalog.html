@@ -42,7 +42,6 @@
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.2s-.7 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.5.7.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
 </a>
 
-<!-- модалка позиции -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal__box">
     <button class="modal__close" id="modalClose" aria-label="Закрыть">
@@ -68,13 +67,17 @@
 <script type="module">
 import { applyContacts, configured, fmtPrice, SUPABASE_URL, SUPABASE_ANON_KEY, waLink } from './js/config.js'
 
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
+))
+
 applyContacts()
 document.getElementById('year').textContent = new Date().getFullYear()
 
-const grid     = document.getElementById('grid')
-const filters  = document.getElementById('filters')
-const counter  = document.getElementById('counter')
-const pageTitle= document.getElementById('pageTitle')
+const grid      = document.getElementById('grid')
+const filters   = document.getElementById('filters')
+const counter   = document.getElementById('counter')
+const pageTitle = document.getElementById('pageTitle')
 
 const catSlug = new URLSearchParams(location.search).get('cat') || ''
 let allCats = []
@@ -85,8 +88,9 @@ if (!configured()) {
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
   const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 
-  const { data: cats } = await sb.from('categories').select('slug,title').order('sort_order')
+  const { data: cats } = await sb.from('categories').select('id,slug,title').order('sort_order')
   allCats = cats || []
+
   renderFilters()
   load()
 
@@ -97,24 +101,21 @@ if (!configured()) {
     filters.innerHTML =
       `<a class="chip ${!catSlug ? 'is-on' : ''}" href="catalog.html">Все</a>` +
       allCats.map(c =>
-        `<a class="chip ${c.slug === catSlug ? 'is-on' : ''}" href="catalog.html?cat=${encodeURIComponent(c.slug)}">${c.title}</a>`
+        `<a class="chip ${c.slug === catSlug ? 'is-on' : ''}" href="catalog.html?cat=${encodeURIComponent(c.slug)}">${esc(c.title)}</a>`
       ).join('')
   }
 
   async function load() {
     let q = sb.from('products').select(`
-      id, title, slug, description, price, article,
+      id, title, description, price, article,
       dimensions, material, color, availability, category_id,
-      categories ( slug, title ),
+      categories ( title ),
       product_images ( url, alt, sort_order )
     `).eq('is_active', true)
 
     if (catSlug) {
       const cat = allCats.find(c => c.slug === catSlug)
-      if (cat) {
-        const { data: full } = await sb.from('categories').select('id').eq('slug', catSlug).single()
-        if (full) q = q.eq('category_id', full.id)
-      }
+      if (cat) q = q.eq('category_id', cat.id)
     }
 
     const { data, error } = await q.order('sort_order').order('created_at', { ascending: false })
@@ -181,7 +182,7 @@ if (!configured()) {
     document.getElementById('mSpecs').innerHTML = specs
       .map(([k, v]) => `<div class="spec"><span>${k}</span><span>${esc(v)}</span></div>`).join('')
 
-    const main = document.getElementById('mImg')
+    const main   = document.getElementById('mImg')
     const thumbs = document.getElementById('mThumbs')
 
     main.src = imgs[0]?.url || ''
@@ -189,7 +190,7 @@ if (!configured()) {
 
     thumbs.innerHTML = imgs.length > 1
       ? imgs.map((im, i) =>
-          `<img src="${im.url}" alt="${esc(im.alt || p.title)}" data-i="${i}" class="${i === 0 ? 'is-on' : ''}">`
+          `<img src="${im.url}" alt="${esc(im.alt || p.title)}" class="${i === 0 ? 'is-on' : ''}">`
         ).join('')
       : ''
 
@@ -200,8 +201,7 @@ if (!configured()) {
     }))
 
     const msg = `Здравствуйте! Интересует «${p.title}»${p.article ? ' (арт. ' + p.article + ')' : ''}`
-    const wa = document.getElementById('mWa')
-    wa.href = waLink(msg)
+    document.getElementById('mWa').href = waLink(msg)
 
     modal.classList.add('is-open')
     document.body.style.overflow = 'hidden'
@@ -216,10 +216,6 @@ if (!configured()) {
   modal.addEventListener('click', e => { if (e.target === modal) closeModal() })
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() })
 }
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => (
-  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]
-))
 </script>
 </body>
 </html>
