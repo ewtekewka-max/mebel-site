@@ -638,7 +638,12 @@ h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.005
     linear-gradient(to top,rgba(10,8,6,.93) 0%,rgba(10,8,6,.55) 45%,rgba(10,8,6,.35) 100%),
     linear-gradient(to right,rgba(10,8,6,.55),rgba(10,8,6,0) 65%);
 }
-.cathero__in{position:relative;z-index:2;width:100%;padding:0 0 52px}
+.cathero__in{
+  position:relative;z-index:2;width:100%;
+  padding:0 0 52px;
+  /* тот же отступ, что и на главной */
+  padding-left:var(--hero-text-left);
+}
 .cathero h1{
   font-size:clamp(38px,6vw,84px);line-height:.98;letter-spacing:-.03em;
   margin:16px 0 18px;color:#fff;

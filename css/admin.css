@@ -31,6 +31,22 @@
 }
 .field--light input:focus{outline:0;border-color:var(--gold)}
 .field--light{margin-bottom:16px}
+/* ---------- поле пароля с кнопкой «глаз» ---------- */
+.pw{position:relative}
+.pw input{padding-right:46px}
+
+.pw__eye{
+  position:absolute;top:50%;right:6px;transform:translateY(-50%);
+  width:36px;height:36px;display:grid;place-items:center;
+  border:0;background:transparent;color:var(--muted-2);
+  cursor:pointer;transition:color .2s;
+}
+.pw__eye:hover{color:var(--gold)}
+.pw__eye svg{width:18px;height:18px}
+
+.pw__eye-off{display:none}
+.pw__eye.is-on .pw__eye-open{display:none}
+.pw__eye.is-on .pw__eye-off{display:block}
 .adm-msg{font-size:12.5px;color:#b4453a;min-height:18px;margin-top:10px}
 .adm-msg.is-ok{color:#2e7d4f}
 

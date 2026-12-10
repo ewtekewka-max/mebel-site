@@ -81,6 +81,28 @@
     showLogin();
   };
 
+  // ---------- показать / скрыть пароль ----------
+  (function passwordEye() {
+    const eye = $('pwEye');
+    const input = $('password');
+    if (!eye || !input) return;
+
+    // страховка: поле почты всегда остаётся почтой
+    const mail = $('email');
+    if (mail && mail.type !== 'email') mail.type = 'email';
+
+    eye.addEventListener('click', () => {
+      const show = input.type === 'password';
+
+      input.type = show ? 'text' : 'password';
+      eye.classList.toggle('is-on', show);
+      eye.title = show ? 'Скрыть пароль' : 'Показать пароль';
+      eye.setAttribute('aria-label', eye.title);
+
+      input.focus();
+    });
+  })();
+
   if (API.isLogged()) showApp(); else showLogin();
 
   // ============================================================
