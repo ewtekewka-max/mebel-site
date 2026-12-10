@@ -8,12 +8,12 @@
 
   const demoCat = slug => demo.CATS.find(c => c.slug === slug) || {};
 
-  function mapCategory(c) {
+  function mapCategory(c, productImg) {
     const d = demoCat(c.slug);
     return {
       slug: c.slug,
       title: c.title,
-      img: c.image_url || d.img || PLACEHOLDER,
+      img: c.image_url || productImg || d.img || PLACEHOLDER,
       note: c.note || d.note || '',
     };
   }
@@ -51,6 +51,7 @@
     styles: demo.STYLES,
     materials: demo.MATERIALS,
     prices: demo.PRICES,
+    projects: (demo.PROJECTS || []).map(p => ({ title: p.name, caption: p.cap, desc: '', img: p.img })),
     source: 'demo',
     dbEmpty: false,
 
@@ -68,8 +69,6 @@
 
         if (!cs || !cs.length) return false;
 
-        this.cats = cs.map(mapCategory);
-
         if (ps && ps.length) {
           this.models = ps.map(p => mapModel(p, cs));
           this.dbEmpty = false;
@@ -77,6 +76,29 @@
           // база есть, но товаров в ней пока нет — показываем демо-модели с пометкой
           this.models = demo.MODELS;
           this.dbEmpty = true;
+        }
+
+        // обложка категории: если своя не задана, берём фото первого товара
+        const firstImg = {};
+        this.models.forEach(m => {
+          if (m.cat && !firstImg[m.cat] && m.img && m.img !== PLACEHOLDER) firstImg[m.cat] = m.img;
+        });
+        this.cats = cs.map(c => mapCategory(c, firstImg[c.slug]));
+
+        // работы с объектов — отдельная таблица, может отсутствовать
+        try {
+          const pj = await API.select('projects', 'select=*&order=sort_order.asc,created_at.desc');
+          const live = (pj || []).filter(p => p.is_active !== false && p.image_url);
+          if (live.length) {
+            this.projects = live.map(p => ({
+              title: p.title,
+              caption: p.category || 'Наши работы',
+              desc: p.description || '',
+              img: p.image_url,
+            }));
+          }
+        } catch (e) {
+          console.warn('[store] таблица projects недоступна, показываю демо-работы');
         }
 
         this.source = 'db';

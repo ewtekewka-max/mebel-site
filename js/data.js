@@ -15,6 +15,9 @@ const CONTACTS = {
   hours:       'Пн–Сб 10:00–20:00',
   hoursLong:   'Пн–Сб 10:00–20:00 · Вс по записи',
   founded:     '2009',
+  founder:     'Талантбек Акышович',
+  founderRole: 'Основатель ОсОО «Альянс мебель»',
+  legal:       'ОсОО «Альянс мебель»',
 };
 
 const waLink = (text = '') =>

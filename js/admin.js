@@ -22,7 +22,7 @@
   }
 
   // ---------- состояние ----------
-  let cats = [], prods = [];
+  let cats = [], prods = [], projects = [];
   let editing = null;          // запись товара или null
   let photos = [];             // { id?, url, storage_path?, file?, pending? }
   let removed = [];            // удалённые фото { id, storage_path }
@@ -90,7 +90,20 @@
     try {
       cats = await API.select('categories', 'select=id,slug,title,note,image_url,sort_order&order=sort_order.asc');
       prods = await API.select('products', 'select=*,product_images(id,url,storage_path,sort_order)&order=sort_order.asc,created_at.asc');
+
+      try {
+        projects = await API.select('projects', 'select=*&order=sort_order.asc,created_at.desc');
+      } catch (e) {
+        projects = [];
+        console.warn('таблица projects недоступна:', e.message);
+      }
     } catch (err) {
+      if (err.status === 401) {
+        await API.signOut();
+        showLogin();
+        $('loginMsg').textContent = 'Сессия истекла. Войдите снова.';
+        return;
+      }
       toast('Не удалось загрузить данные: ' + err.message, true);
       return;
     }
@@ -98,6 +111,11 @@
     renderStats();
     renderList();
     renderCats();
+    renderProjects();
+
+    if (!cats.length) {
+      toast('Категорий нет — создайте первую во вкладке «Категории»', true);
+    }
   }
 
   function renderFilters() {
@@ -207,6 +225,10 @@
   const drawer = $('drawer');
 
   function openEditor(p) {
+    if (!cats.length) {
+      toast('Сначала создайте категорию — вкладка «Категории»', true);
+      return;
+    }
     editing = p || null;
     photos = [];
     removed = [];
@@ -469,69 +491,274 @@
     const b = e.target.closest('button[data-tab]');
     if (!b) return;
     $('tabs').querySelectorAll('button').forEach(x => x.classList.toggle('is-active', x === b));
-    $('tabProducts').classList.toggle('hidden', b.dataset.tab !== 'products');
-    $('tabCategories').classList.toggle('hidden', b.dataset.tab !== 'categories');
+    ['products', 'categories', 'projects'].forEach(tab => {
+      const sec = $('tab' + tab.charAt(0).toUpperCase() + tab.slice(1));
+      if (sec) sec.classList.toggle('hidden', b.dataset.tab !== tab);
+    });
+  });
+
+
+  // ============================================================
+  //  «Наши работы»
+  // ============================================================
+  let pjEditing = null;   // запись из базы или null
+  let pjFileNew = null;   // выбранный файл
+  let pjRemoveOld = false;
+
+  function renderProjects() {
+    const q = ($('pjSearch')?.value || '').trim().toLowerCase();
+    const list = projects.filter(p => !q || (p.title || '').toLowerCase().includes(q));
+
+    if (!list.length) {
+      $('pjList').innerHTML = '<div class="adm-empty">Работ пока нет. Нажмите «Добавить работу» — загрузите фото с объекта и подпись.</div>';
+      return;
+    }
+
+    $('pjList').innerHTML = list.map(p => `
+      <div class="adm-row">
+        <img class="adm-row__img" src="${esc(p.image_url || 'img/placeholder.jpg')}" alt="" onerror="this.src='img/placeholder.jpg'">
+        <div>
+          <div class="adm-row__title">${esc(p.title)}</div>
+          <div class="adm-row__sub">${esc(p.description || 'без описания')}</div>
+        </div>
+        <div class="adm-row__cat">${esc(p.category || '—')}</div>
+        <div class="adm-row__price">${p.created_at ? new Date(p.created_at).toLocaleDateString('ru-RU') : ''}</div>
+        <div><span class="adm-pill ${p.is_active === false ? '' : 'adm-pill--on'}">${p.is_active === false ? 'скрыта' : 'на сайте'}</span></div>
+        <div class="adm-row__acts">
+          <button class="adm-mini" data-pjedit="${p.id}">Изменить</button>
+          <button class="adm-mini" data-pjtoggle="${p.id}">${p.is_active === false ? 'Показать' : 'Скрыть'}</button>
+          <button class="adm-mini adm-mini--danger" data-pjdel="${p.id}">Удалить</button>
+        </div>
+      </div>`).join('');
+  }
+
+  if ($('pjSearch')) $('pjSearch').oninput = renderProjects;
+
+  function openProject(p) {
+    pjEditing = p || null;
+    pjFileNew = null;
+    pjRemoveOld = false;
+
+    $('pjDrawerTitle').textContent = p ? 'Редактирование работы' : 'Новая работа';
+    $('pjId').value = p?.id || '';
+    $('pjTitle').value = p?.title || '';
+    $('pjCat').value = p?.category || '';
+    $('pjDesc').value = p?.description || '';
+    $('pjActive').checked = p ? p.is_active !== false : true;
+    $('pjFormMsg').textContent = '';
+    $('pjMsg').textContent = '';
+    renderPjPhoto();
+    $('pjDrawer').classList.add('is-open');
+  }
+
+  function renderPjPhoto() {
+    const wrap = $('pjPhoto');
+    if (pjFileNew) {
+      wrap.innerHTML = `<div class="adm-photo"><img src="${URL.createObjectURL(pjFileNew)}" alt="">
+        <button type="button" class="adm-photo__del" id="pjClear">×</button></div>`;
+      $('pjClear').onclick = () => { pjFileNew = null; renderPjPhoto(); };
+    } else if (pjEditing?.image_url && !pjRemoveOld) {
+      wrap.innerHTML = `<div class="adm-photo"><img src="${esc(pjEditing.image_url)}" alt="">
+        <span class="adm-photo__main">на сайте</span>
+        <button type="button" class="adm-photo__del" id="pjClear">×</button></div>`;
+      $('pjClear').onclick = () => { pjRemoveOld = true; renderPjPhoto(); };
+    } else {
+      wrap.innerHTML = '<div class="adm-row__sub" style="padding:6px 0">Фото пока не выбрано</div>';
+    }
+  }
+
+  $('addProjectBtn').onclick = () => openProject(null);
+  $('pjDrawerClose').onclick = () => $('pjDrawer').classList.remove('is-open');
+  $('pjCancel').onclick = () => $('pjDrawer').classList.remove('is-open');
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') $('pjDrawer').classList.remove('is-open');
+  });
+
+  $('pjFile').addEventListener('change', e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f || !f.type.startsWith('image/')) return;
+    pjFileNew = f;
+    renderPjPhoto();
+  });
+
+  const pjDrop = $('pjDrop');
+  ['dragenter', 'dragover'].forEach(ev => pjDrop.addEventListener(ev, e => { e.preventDefault(); pjDrop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach(ev => pjDrop.addEventListener(ev, e => { e.preventDefault(); pjDrop.classList.remove('is-over'); }));
+  pjDrop.addEventListener('drop', e => {
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) { pjFileNew = f; renderPjPhoto(); }
+  });
+
+  $('projectForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('pjSave');
+    const msg = $('pjFormMsg');
+    msg.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Сохраняем…';
+
+    try {
+      const payload = {
+        title: $('pjTitle').value.trim(),
+        category: $('pjCat').value.trim() || null,
+        description: $('pjDesc').value.trim() || null,
+        is_active: $('pjActive').checked,
+      };
+
+      let id = pjEditing?.id;
+      let oldPath = pjEditing?.storage_path || null;
+
+      if (id) {
+        await API.update('projects', 'id=eq.' + id, payload);
+      } else {
+        payload.sort_order = projects.reduce((m, p) => Math.max(m, p.sort_order || 0), 0) + 1;
+        const [row] = await API.insert('projects', [payload]);
+        id = row.id;
+      }
+
+      if (pjFileNew) {
+        msg.textContent = 'Загружаем фото…';
+        const up = await API.upload(pjFileNew);
+        await API.update('projects', 'id=eq.' + id, { image_url: up.url, storage_path: up.path });
+        if (oldPath) await API.removeFile(oldPath);
+      } else if (pjRemoveOld && id) {
+        await API.update('projects', 'id=eq.' + id, { image_url: null, storage_path: null });
+        if (oldPath) await API.removeFile(oldPath);
+      }
+
+      await load();
+      $('pjDrawer').classList.remove('is-open');
+      toast(pjEditing ? 'Работа обновлена' : 'Работа добавлена');
+    } catch (err) {
+      msg.textContent = /relation|does not exist|schema cache/i.test(err.message)
+        ? 'Таблица projects не создана. Выполните supabase-projects.sql в Supabase → SQL Editor.'
+        : err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Сохранить';
+    }
+  });
+
+  $('pjList').addEventListener('click', async e => {
+    const ed = e.target.closest('[data-pjedit]');
+    const tg = e.target.closest('[data-pjtoggle]');
+    const dl = e.target.closest('[data-pjdel]');
+
+    if (ed) openProject(projects.find(p => String(p.id) === ed.dataset.pjedit));
+
+    if (tg) {
+      const p = projects.find(x => String(x.id) === tg.dataset.pjtoggle);
+      try {
+        await API.update('projects', 'id=eq.' + p.id, { is_active: p.is_active === false });
+        await load();
+        toast('Статус изменён');
+      } catch (err) { toast(err.message, true); }
+    }
+
+    if (dl) {
+      const p = projects.find(x => String(x.id) === dl.dataset.pjdel);
+      if (!confirm(`Удалить работу «${p.title}»?`)) return;
+      try {
+        await API.removeFile(p.storage_path);
+        await API.remove('projects', 'id=eq.' + p.id);
+        await load();
+        toast('Работа удалена');
+      } catch (err) { toast(err.message, true); }
+    }
   });
 
   // ============================================================
   //  Заполнение демо-каталогом
   // ============================================================
   $('seedBtn').onclick = async () => {
-    if (prods.length && !confirm('В каталоге уже есть товары. Добавить демонстрационные сверх них?')) return;
+    if (prods.length && !confirm('В каталоге уже есть товары. Обновить демонстрационные и добавить недостающие?')) return;
 
-    $('seedBtn').disabled = true;
-    $('seedBtn').textContent = 'Заполняем…';
+    const btn = $('seedBtn');
+    btn.disabled = true;
+    btn.textContent = 'Заполняем…';
 
     try {
-      // 1. категории
-      let i = 0;
-      for (const c of D.CATS) {
-        i++;
-        const exist = cats.find(x => x.slug === c.slug);
-        if (exist) {
-          await API.update('categories', 'id=eq.' + exist.id, { note: c.note, sort_order: i });
-        } else {
-          await API.insert('categories', [{
-            slug: c.slug, title: c.title, note: c.note, sort_order: i,
-          }]);
-        }
+      /* ---- 1. категории ---- */
+      // все категории, которые встречаются в демо-каталоге, включая «Гардеробные»
+      const needed = new Map();
+      D.CATS.forEach(c => needed.set(c.slug, c.title));
+      needed.set('garderobnye', 'Гардеробные');
+
+      let order = 0;
+      for (const [slug, title] of needed) {
+        order++;
+        const exist = cats.find(x => x.slug === slug);
+        try {
+          if (exist) {
+            await API.update('categories', 'id=eq.' + exist.id, { title, sort_order: order });
+          } else {
+            await API.insert('categories', [{ slug, title, sort_order: order }]);
+          }
+        } catch (e) { /* категория уже есть — идём дальше */ }
       }
 
       cats = await API.select('categories', 'select=id,slug,title,note,image_url,sort_order&order=sort_order.asc');
 
-      // 2. товары
-      let order = prods.reduce((m, p) => Math.max(m, p.sort_order || 0), 0);
+      /* ---- 2. товары ---- */
+      let added = 0, updated = 0, failed = 0;
+      let ord = 0;
+
       for (const m of D.MODELS) {
+        ord++;
         const cat = cats.find(c => c.slug === m.cat);
-        order++;
-        const [row] = await API.insert('products', [{
+        const slug = 'demo-' + m.id;
+
+        const payload = {
           title: m.name,
-          slug: 'demo-' + m.id,
+          slug,
           category_id: cat?.id || null,
-          style: m.style,
+          style: m.style || null,
           tag: m.tag || null,
-          price: m.price,
-          material: (m.mat || []).join(','),
-          specs: m.specs,
-          dimensions: m.dims,
-          description: m.desc,
+          price: m.price ?? null,
+          material: (m.mat || []).join(',') || null,
+          specs: m.specs || null,
+          dimensions: m.dims || null,
+          description: m.desc || null,
           is_active: true,
-          sort_order: order,
-        }]);
-        if (m.img) {
-          await API.insert('product_images', [{
-            product_id: row.id, url: m.img, alt: m.name, sort_order: 0,
-          }]);
+          sort_order: ord,
+        };
+
+        try {
+          const exist = prods.find(p => p.slug === slug);
+
+          if (exist) {
+            // уже есть — обновляем поля, товар не дублируется
+            await API.update('products', 'id=eq.' + exist.id, payload);
+            updated++;
+
+            if (m.img && !(exist.product_images || []).length) {
+              await API.insert('product_images', [{
+                product_id: exist.id, url: m.img, alt: m.name, sort_order: 0,
+              }]);
+            }
+          } else {
+            const [row] = await API.insert('products', [payload]);
+            added++;
+            if (m.img) {
+              await API.insert('product_images', [{
+                product_id: row.id, url: m.img, alt: m.name, sort_order: 0,
+              }]);
+            }
+          }
+        } catch (e) {
+          failed++;
+          console.warn('демо-товар', m.name, e.message);
         }
       }
 
       await load();
-      toast('Демо-каталог загружен');
+      toast(`Готово: добавлено ${added}, обновлено ${updated}${failed ? ', ошибок ' + failed : ''}`);
     } catch (err) {
       toast(err.message, true);
     } finally {
-      $('seedBtn').disabled = false;
-      $('seedBtn').textContent = 'Заполнить демо-каталогом';
+      btn.disabled = false;
+      btn.textContent = 'Заполнить демо-каталогом';
     }
   };
 })();

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Админка — Альянс Мебель</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="css/style.css?v=7">
-<link rel="stylesheet" href="css/admin.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/admin.css?v=10">
 <link rel="icon" href="img/logo-mark.png">
 </head>
 <body class="adm">
@@ -55,6 +55,7 @@
     <nav class="adm-tabs" id="tabs">
       <button data-tab="products" class="is-active">Товары</button>
       <button data-tab="categories">Категории</button>
+      <button data-tab="projects">Наши работы</button>
     </nav>
     <div class="adm-head__right">
       <span class="adm-head__mail" id="userMail"></span>
@@ -92,6 +93,70 @@
     <div class="adm-list" id="catList"></div>
   </section>
 
+
+  <!-- ---- наши работы ---- -->
+  <section class="adm-wrap hidden" id="tabProjects">
+    <div class="adm-toolbar">
+      <input id="pjSearch" placeholder="Поиск по названию">
+      <button class="btn btn--gold btn--sm" id="addProjectBtn">＋ Добавить работу</button>
+    </div>
+
+    <p class="adm-hint">
+      Фотографии с установленных объектов. Заголовок, подпись и описание видны на главной странице.
+    </p>
+
+    <div class="adm-list" id="pjList"></div>
+  </section>
+
+</div>
+
+<!-- ================= редактор работы ================= -->
+<div class="adm-drawer" id="pjDrawer">
+  <div class="adm-drawer__head">
+    <b id="pjDrawerTitle">Новая работа</b>
+    <button class="adm-drawer__close" id="pjDrawerClose" aria-label="Закрыть">×</button>
+  </div>
+
+  <form id="projectForm" class="adm-drawer__body">
+    <input type="hidden" id="pjId">
+
+    <div class="adm-field">
+      <label for="pjTitle">Название объекта</label>
+      <input id="pjTitle" required placeholder="Пентхаус на Киевской">
+    </div>
+
+    <div class="adm-field">
+      <label for="pjCat">Тип / подпись</label>
+      <input id="pjCat" placeholder="Пентхаус, Загородный дом, Кухня…">
+    </div>
+
+    <div class="adm-field">
+      <label for="pjDesc">Описание</label>
+      <textarea id="pjDesc" rows="4" placeholder="Что сделали, материалы, сроки"></textarea>
+    </div>
+
+    <div class="adm-field">
+      <label>Фотография объекта</label>
+      <div class="adm-photos" id="pjPhoto"></div>
+      <label class="adm-drop" id="pjDrop">
+        <input type="file" id="pjFile" accept="image/*" hidden>
+        <span>Перетащите фото или нажмите, чтобы выбрать</span>
+        <small>JPG или PNG · до 5 МБ</small>
+      </label>
+      <div class="adm-msg" id="pjMsg"></div>
+    </div>
+
+    <label class="adm-check">
+      <input type="checkbox" id="pjActive" checked>
+      <span>Показывать на сайте</span>
+    </label>
+  </form>
+
+  <div class="adm-drawer__foot">
+    <button class="btn btn--gold" id="pjSave" form="projectForm" type="submit">Сохранить</button>
+    <button class="btn btn--outline" id="pjCancel" type="button">Отмена</button>
+    <span class="adm-msg" id="pjFormMsg"></span>
+  </div>
 </div>
 
 <!-- ================= редактор товара ================= -->
@@ -182,7 +247,7 @@
 <div class="adm-toast" id="toast"></div>
 
 <script src="js/data.js"></script>
-<script src="js/api.js?v=7"></script>
-<script src="js/admin.js?v=7"></script>
+<script src="js/api.js?v=10"></script>
+<script src="js/admin.js?v=10"></script>
 </body>
 </html>

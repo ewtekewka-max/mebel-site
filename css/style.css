@@ -621,3 +621,42 @@ h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.005
   border-left:2px solid var(--gold);color:var(--muted);
 }
 .db-notice a{color:var(--gold);border-bottom:1px solid var(--gold)}
+
+/* ---------- каталог: интерьерный первый блок ---------- */
+.cathero{
+  position:relative;overflow:hidden;background:var(--dark);color:#fff;
+  min-height:clamp(420px,52vh,600px);display:flex;align-items:flex-end;
+}
+.cathero__bg{
+  position:absolute;inset:0;background-size:cover;background-position:center 62%;
+  transform:scale(1.02);
+  transition:background-image .4s ease;
+}
+.cathero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,rgba(10,8,6,.93) 0%,rgba(10,8,6,.55) 45%,rgba(10,8,6,.35) 100%),
+    linear-gradient(to right,rgba(10,8,6,.55),rgba(10,8,6,0) 65%);
+}
+.cathero__in{position:relative;z-index:2;width:100%;padding:0 0 52px}
+.cathero h1{
+  font-size:clamp(38px,6vw,84px);line-height:.98;letter-spacing:-.03em;
+  margin:16px 0 18px;color:#fff;
+}
+.cathero p{
+  margin:0;max-width:62ch;font-size:15.5px;line-height:1.8;
+  color:rgba(255,255,255,.72);
+}
+.mini-stats--light{
+  margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);
+}
+.mini-stats--light div b{color:#fff}
+.mini-stats--light div span{color:rgba(255,255,255,.45)}
+
+@media(max-width:700px){
+  .cathero{min-height:340px}
+  .cathero__in{padding-bottom:32px}
+  .cathero p{font-size:14px}
+  .mini-stats--light{gap:24px;margin-top:22px;padding-top:18px}
+  .mini-stats--light div b{font-size:24px}
+}

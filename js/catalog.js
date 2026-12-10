@@ -132,7 +132,20 @@
     if (re) re.onclick = resetAll;
   }
 
+/* ---------- фон первого блока каталога ---------- */
+  const DEFAULT_HERO = 'img/gostinye-2.jpg';
+
+  function heroBg() {
+    const el = document.getElementById('catHeroBg');
+    if (!el) return;
+    const only = state.cats.size === 1 ? Array.from(state.cats)[0] : null;
+    const cat = only ? S.cats.find(c => c.slug === only) : null;
+    const img = cat && cat.img && !/placeholder/.test(cat.img) ? cat.img : DEFAULT_HERO;
+    el.style.backgroundImage = `url('${img}')`;
+  }
+
   function redraw() { syncHead(); renderFilters(); render(); }
+
 
   function notice() {
     const old = document.getElementById('dbNotice');
@@ -152,6 +165,7 @@
     document.querySelectorAll('#filters input[type=checkbox]').forEach(i => i.checked = false);
     history.replaceState(null, '', location.pathname);
     redraw();
+    heroBg();
   }
 
   document.getElementById('reset').onclick = resetAll;
@@ -165,6 +179,7 @@
     i.checked ? set.add(i.dataset.slug) : set.delete(i.dataset.slug);
     state.shown = 9;
     redraw();
+    heroBg();
   });
 
   // Каталог рисуем только после ответа базы: иначе демо-фото
@@ -221,6 +236,7 @@
   /* ---------- база ---------- */
   S.refresh().then(() => {
     redraw();
+    heroBg();
     notice();
     if (params.get('id')) open(params.get('id'));
   });

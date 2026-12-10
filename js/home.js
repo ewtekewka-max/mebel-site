@@ -73,7 +73,9 @@
   let currentTab = 'all';
 
   function renderTabs() {
-    const slugs = ['all', ...S.cats.map(c => c.slug)];
+    // показываем вкладки лишь для категорий, где есть хотя бы один товар
+    const withItems = S.cats.filter(c => S.models.some(m => m.cat === c.slug));
+    const slugs = ['all', ...withItems.map(c => c.slug)];
     tabsEl.innerHTML = slugs.map(slug => `
       <button class="tab ${slug === currentTab ? 'is-active' : ''}" data-slug="${slug}">
         ${slug === 'all' ? 'Все' : S.catTitle(slug)}
@@ -116,11 +118,26 @@
   featEl.innerHTML = '<div class="cat-empty" style="grid-column:1/-1"><b>Загружаем каталог…</b></div>';
 
   /* ---------- проекты, процесс ---------- */
-  document.getElementById('projects__grid').innerHTML = PROJECTS.map(p => `
-    <a class="proj" href="${p.img}" target="_blank" rel="noopener">
-      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${S.PLACEHOLDER}'">
-      <div class="proj__cap"><span>${p.cap}</span><b>${p.name}</b></div>
-    </a>`).join('');
+  function renderProjects() {
+    const list = S.projects || [];
+    const grid = document.getElementById('projects__grid');
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="cat-empty" style="grid-column:1/-1"><b>Фотографии скоро появятся</b><p>Мы снимаем каждый объект после монтажа.</p></div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => `
+      <a class="proj" href="${p.img}" target="_blank" rel="noopener">
+        <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.src='${S.PLACEHOLDER}'">
+        <div class="proj__cap">
+          <span>${p.caption || 'Наши работы'}</span>
+          <b>${p.title}</b>
+        </div>
+      </a>`).join('');
+  }
+
+  renderProjects();
 
   document.getElementById('steps').innerHTML = PROCESS.map(s => `
     <div class="step">
@@ -135,6 +152,7 @@
     renderCols();
     renderTabs();
     renderFeatured(currentTab);
+    renderProjects();
   });
 
   /* ---------- форма ---------- */

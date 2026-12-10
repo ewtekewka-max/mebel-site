@@ -206,3 +206,10 @@
 }
 .adm-toast.is-on{opacity:1;transform:translate(-50%,0)}
 .adm-toast.is-err{border-left-color:#c0574a}
+
+/* ---------- подсказка в разделе ---------- */
+.adm-hint{
+  font-size:13px;line-height:1.65;color:var(--muted);
+  margin:0 0 18px;padding:12px 16px;background:var(--cream-2);
+  border-left:2px solid var(--gold);
+}
