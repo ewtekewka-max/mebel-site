@@ -51,10 +51,10 @@ const MATERIALS = [
 ];
 
 const PRICES = [
-  { slug: 'to200',   title: 'до 200 000',   min: 0,       max: 200000 },
-  { slug: 'p200500', title: '200–500 тыс',  min: 200000,  max: 500000 },
-  { slug: 'p500900', title: '500–900 тыс',  min: 500000,  max: 900000 },
-  { slug: 'from900', title: 'от 900 тыс',   min: 900000,  max: Infinity },
+  { slug: 'to200',   title: 'до 50 000',   min: 0,       max: 50000 },
+  { slug: 'p200500', title: '50–200 тыс',  min: 50000,   max: 200000 },
+  { slug: 'p500900', title: '200–300 тыс',  min: 200000,  max: 300000 },
+  { slug: 'from900', title: 'от 300 тыс',   min: 300000,  max: Infinity },
 ];
 
 // ---------- 17 моделей ----------
