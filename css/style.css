@@ -613,3 +613,11 @@ h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.005
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- пометка о демо-данных ---------- */
+.db-notice{
+  margin:22px 0 0;padding:14px 18px;font-size:13.5px;line-height:1.6;
+  background:var(--cream-2);border:1px solid var(--line);
+  border-left:2px solid var(--gold);color:var(--muted);
+}
+.db-notice a{color:var(--gold);border-bottom:1px solid var(--gold)}

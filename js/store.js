@@ -52,6 +52,7 @@
     materials: demo.MATERIALS,
     prices: demo.PRICES,
     source: 'demo',
+    dbEmpty: false,
 
     async refresh() {
       if (!window.API) return false;
@@ -68,7 +69,16 @@
         if (!cs || !cs.length) return false;
 
         this.cats = cs.map(mapCategory);
-        this.models = (ps || []).map(p => mapModel(p, cs));
+
+        if (ps && ps.length) {
+          this.models = ps.map(p => mapModel(p, cs));
+          this.dbEmpty = false;
+        } else {
+          // база есть, но товаров в ней пока нет — показываем демо-модели с пометкой
+          this.models = demo.MODELS;
+          this.dbEmpty = true;
+        }
+
         this.source = 'db';
         return true;
       } catch (e) {

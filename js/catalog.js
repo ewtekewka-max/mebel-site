@@ -134,6 +134,18 @@
 
   function redraw() { syncHead(); renderFilters(); render(); }
 
+  function notice() {
+    const old = document.getElementById('dbNotice');
+    if (old) old.remove();
+    if (!S.dbEmpty) return;
+    const d = document.createElement('div');
+    d.id = 'dbNotice';
+    d.className = 'db-notice';
+    d.innerHTML = 'Показаны демонстрационные модели — в базе пока нет товаров. ' +
+      '<a href="admin.html">Добавить свои в админке →</a>';
+    grid.parentNode.insertBefore(d, grid);
+  }
+
   function resetAll() {
     state.cats.clear(); state.styles.clear(); state.mats.clear(); state.prices.clear();
     state.shown = 9;
@@ -155,7 +167,9 @@
     redraw();
   });
 
-  redraw();
+  // Каталог рисуем только после ответа базы: иначе демо-фото
+  // появляются на мгновение и исчезают.
+  grid.innerHTML = '<div class="cat-empty"><b>Загружаем каталог…</b></div>';
 
   /* ---------- модальное окно ---------- */
   const modal = document.getElementById('modal');
@@ -205,11 +219,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   /* ---------- база ---------- */
-  S.refresh().then(ok => {
-    if (!ok) return;
+  S.refresh().then(() => {
     redraw();
+    notice();
     if (params.get('id')) open(params.get('id'));
   });
-
-  if (params.get('id')) open(params.get('id'));
 })();

@@ -113,9 +113,7 @@
     renderFeatured(currentTab);
   });
 
-  renderCols();
-  renderTabs();
-  renderFeatured(currentTab);
+  featEl.innerHTML = '<div class="cat-empty" style="grid-column:1/-1"><b>Загружаем каталог…</b></div>';
 
   /* ---------- проекты, процесс ---------- */
   document.getElementById('projects__grid').innerHTML = PROJECTS.map(p => `
@@ -132,8 +130,7 @@
     </div>`).join('');
 
   /* ---------- подтягиваем базу ---------- */
-  S.refresh().then(ok => {
-    if (!ok) return;
+  S.refresh().then(() => {
     currentTab = 'all';
     renderCols();
     renderTabs();

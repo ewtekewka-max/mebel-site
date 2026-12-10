@@ -44,6 +44,21 @@
     $('appView').classList.add('hidden');
   }
 
+
+  function loginError(err) {
+    const m = (err.code || '') + ' ' + (err.message || '');
+    if (/invalid_credentials|Invalid login credentials/i.test(m))
+      return 'Неверная почта или пароль. Аккаунт создаётся в Supabase → Authentication → Users → Add user.';
+    if (/email_not_confirmed|Email not confirmed/i.test(m))
+      return 'Почта не подтверждена. В Supabase откройте пользователя и подтвердите его, либо создайте заново с галочкой Auto Confirm User.';
+    if (/user_not_found|User not found/i.test(m))
+      return 'Такого пользователя в базе нет. Создайте его в Supabase → Authentication → Users.';
+    if (/rate|too many/i.test(m))
+      return 'Слишком много попыток. Подождите минуту и попробуйте снова.';
+    if (err.status === 400) return 'Сервер не принял данные входа: ' + (err.message || 'HTTP 400');
+    return err.message || 'Не удалось войти';
+  }
+
   $('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     const btn = $('loginBtn');
@@ -54,9 +69,7 @@
       await API.signIn($('email').value.trim(), $('password').value);
       showApp();
     } catch (err) {
-      $('loginMsg').textContent = err.message === 'Invalid login credentials'
-        ? 'Неверная почта или пароль'
-        : err.message;
+      $('loginMsg').textContent = loginError(err);
     } finally {
       btn.disabled = false;
       btn.textContent = 'Войти';
